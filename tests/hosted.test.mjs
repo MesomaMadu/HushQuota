@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {createServer,request} from 'node:http';
 import {createHash} from 'node:crypto';
-import {hostedGate,carryover} from '../src/hosted-gate.mjs';
+import {hostedGate,carryover,privateStore} from '../src/hosted-gate.mjs';
 import {deploymentHosts} from '../src/hosted.mjs';
 import {createHandler} from '../src/handler.mjs';
 import {hasher,witness} from '../src/pass.mjs';
@@ -27,6 +27,34 @@ function versionedStore(){
     }
   };
 }
+test('Blob writes use the matching metadata version and reject stale downloads',async()=>{
+  const bytes=Buffer.from('SQLite format 3\0test');
+  let etag='v1';
+  const writes=[];
+  const store=privateStore('test.sqlite',{
+    async get(path,options){
+      assert.equal(options.access,'private');
+      assert.equal(options.useCache,false);
+      return {statusCode:200,blob:{etag:'"v1"',size:bytes.length},stream:bytes};
+    },
+    async head(){return {etag}},
+    async put(path,value,options){
+      assert.equal(options.access,'private');
+      assert.equal(options.allowOverwrite,true);
+      assert.equal(options.addRandomSuffix,false);
+      writes.push(options.ifMatch);
+    }
+  });
+  const snapshot=await store.read();
+  assert(await store.commit(snapshot.bytes,snapshot.etag));
+  assert.deepEqual(writes,['v1']);
+  etag='newer-version';
+  assert.equal(await store.commit(snapshot.bytes,snapshot.etag),false);
+  assert.deepEqual(writes,['v1']);
+  etag='';
+  await assert.rejects(store.commit(snapshot.bytes,snapshot.etag),/Missing quota version/);
+});
+
 async function fixture(){
   const hash=await hasher(),day=20820,secret=92331n,expiry=day+30;
   let now=day*86400000+100;

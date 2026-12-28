@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {setTimeout as wait} from 'node:timers/promises';
 import {createHash} from 'node:crypto';
-import {get,put,BlobPreconditionFailedError} from '@vercel/blob';
+import {get,head,put,BlobPreconditionFailedError} from '@vercel/blob';
 import {openGate} from './redemption.mjs';
 import {usageKey} from './usage.mjs';
 
@@ -27,15 +27,20 @@ export function failureType(error){
   return 'Unavailable';
 }
 
-export function privateStore(path){
+// The download uses an HTTP ETag, which can be quoted. Blob's metadata
+// supplies the version in the form its conditional write API accepts.
+// Compare the opaque values before using the metadata. Never attach a
+// newer version to an older snapshot.
+const version=value=>typeof value==='string'?value.replace(/^(?:W\/)?"([^"]+)"$/,'$1'):'';
+export function privateStore(path,io={get,head,put}){
   const save=async(bytes,etag)=>{
     if(!Buffer.isBuffer(bytes)||bytes.length>maxSize||!bytes.subarray(0,16).equals(magic))throw Error('Invalid quota database');
-    await put(path,bytes,{access:'private',addRandomSuffix:false,contentType:'application/octet-stream',
+    await io.put(path,bytes,{access:'private',addRandomSuffix:false,contentType:'application/octet-stream',
       abortSignal:timeout(),...(etag?{ifMatch:etag,allowOverwrite:true}:{allowOverwrite:false})});
   };
   return {
     async read(){
-      const result=await get(path,{access:'private',useCache:false,abortSignal:timeout()});
+      const result=await io.get(path,{access:'private',useCache:false,abortSignal:timeout()});
       if(result===null)return null;
       if(result.statusCode!==200||!result.blob.etag||result.blob.size>maxSize)throw Error('Quota store unavailable');
       const bytes=Buffer.from(await new Response(result.stream).arrayBuffer());
@@ -45,7 +50,10 @@ export function privateStore(path){
     initialize:bytes=>save(bytes),
     async commit(bytes,etag){
       if(!etag)throw Error('Missing quota version');
-      try{await save(bytes,etag);return true}
+      const current=await io.head(path,{abortSignal:timeout()});
+      if(!version(current.etag))throw Error('Missing quota version');
+      if(version(current.etag)!==version(etag))return false;
+      try{await save(bytes,current.etag);return true}
       catch(error){if(error instanceof BlobPreconditionFailedError)return false;throw error}
     }
   };
