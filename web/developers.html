@@ -1,0 +1,139 @@
+<section id="developers" hidden aria-labelledby="dev-title">
+  <div class="title"><h1 id="dev-title">Developers</h1>
+    <a class="link" href="#guide"><i data-lucide="circle-help"></i>Demo guide</a>
+  </div>
+  <div class="proof-lab">
+    <div class="proof-intro">
+      <div class="contours" id="proof-art" aria-hidden="true"></div>
+      <div class="proof-kicker"><i data-lucide="shield-check"></i><span id="check-mode">Pass verification</span></div>
+      <h2>One payment.<br>Private access.</h2>
+      <p>A prepaid AI service can limit daily use without asking for a wallet login at every visit. Test the rules with a sample pass.</p>
+      <button id="run-checks" class="dark"><i data-lucide="play"></i><span>Run six checks</span></button>
+      <small>No wallet, payment or personal pass needed.</small>
+    </div>
+    <div class="check-panel" id="check-panel">
+      <div class="panel-top"><h2>Access checks</h2><span id="check-score">Ready to run</span></div>
+      <ol id="check-list">
+        <li data-test="valid"><div>Valid sample pass<small>Proof verification</small></div></li>
+        <li data-test="changed"><div>Changed one-use tag<small>Proof verification</small></div></li>
+        <li data-test="otherKey"><div>Proof made with a different key<small>Proof verification</small></div></li>
+        <li data-test="replay"><div>Same slot claimed twice<small>Temporary local database</small></div></li>
+        <li data-test="slot"><div>Sixth session in one day<small>Local circuit</small></div></li>
+        <li data-test="expiry"><div>Expired pass<small>Local circuit</small></div></li>
+      </ol>
+      <div id="check-note" role="status" aria-live="polite">The first case should pass. The other five should be blocked.</div>
+    </div>
+  </div>
+  <article class="dev-card demo-entry">
+    <div>
+      <h2>Try chat without a wallet</h2>
+      <p id="demo-info">A temporary wallet pays with free Testnet XLM. Creating a pass records a public payment. You can also restore a backup.</p>
+    </div>
+    <button id="open-demo" class="dark" aria-describedby="demo-info"><span>Open demo</span><i data-lucide="arrow-up-right"></i></button>
+  </article>
+  <article class="dev-card comparison">
+    <div class="panel-top"><h2>Does a copied pass get more sessions?</h2></div>
+    <p id="slot-summary">Run the checks to compare two different slots with a fresh proof for the first slot. Both copies share the same five sessions.</p>
+    <div id="slot-results" hidden>
+      <div class="trial-list">
+        <div><small>First slot</small><div>Tag <b>A</b><strong>Accepted</strong></div></div>
+        <div><small>Different slot</small><div>Tag <b id="other-tag"></b><strong id="other-result"></strong></div></div>
+        <div><small>Copy of first slot</small><div>Tag <b id="copy-tag"></b><strong id="copy-result"></strong></div></div>
+      </div>
+      <small>The letters stand for matching tags in this test. No actual tag is displayed. These attempts use a temporary database.</small>
+    </div>
+  </article>
+  <article class="dev-card comparison">
+    <div class="panel-top"><h2>What does a sponsor learn?</h2><i data-lucide="ticket"></i></div>
+    <p id="group-summary" role="status">Run the six checks to also try two sample sessions. Only one opts in to reporting. The demo advances a separate test clock so you can see tomorrow’s report now.</p>
+    <div id="group-results" hidden>
+      <div class="trial-list">
+        <div><small>Sample sessions started</small><div id="group-opened"></div></div>
+        <div><small>Same UTC day</small><div id="group-current"></div></div>
+        <div><small>After UTC midnight</small><div id="group-completed"></div></div>
+      </div>
+      <small>The test uses a temporary database. It can’t change a live report or your session allowance.</small>
+    </div>
+    <p id="simulation-evidence" hidden>We simulated a sponsored purchase on Testnet on <span id="simulation-date"></span>. The registry had <span id="simulation-before"></span> passes before and <span id="simulation-after"></span> afterward. No transaction was submitted. <a href="/sponsor-simulation" target="_blank" rel="noreferrer">View the read-only simulation</a></p>
+    <a class="dev-link" href="#sponsors">Open sponsored access <i data-lucide="arrow-up-right"></i></a>
+  </article>
+  <div class="dev-pair">
+    <article class="dev-card">
+      <div class="panel-top"><h2>Public receipts</h2><i data-lucide="blocks"></i></div>
+      <p>Open Stellar Expert to inspect the original deployment and demo transactions.</p>
+      <div id="receipts-list"></div>
+      <button class="copy-contract" id="copy-contract"><i data-lucide="copy"></i><span>Copy contract ID</span></button>
+      <div id="copy-note" role="status"></div>
+    </article>
+    <article class="dev-card">
+      <div class="panel-top"><h2>What stays private?</h2><i data-lucide="lock-keyhole"></i></div>
+      <ol class="data-flow">
+        <li><i data-lucide="wallet"></i><div><h3>On Stellar</h3><p>Anyone can see the payment, buyer and time. The contract registers a pass for 30 UTC days.</p></div></li>
+        <li><i data-lucide="shield-check"></i><div><h3>In your browser</h3><p>Your browser proves the pass is valid. It keeps the secret, expiry date and chosen slot private.</p></div></li>
+        <li><i data-lucide="messages-square"></i><div><h3>At the AI service</h3><p>The server checks a one-use tag, then reads the prompt and recent context. Daily chat needs no wallet signature or blockchain fee.</p></div></li>
+      </ol>
+      <a href="#privacy" class="dev-link">Privacy limits and trust <i data-lucide="arrow-up-right"></i></a>
+    </article>
+  </div>
+  <div class="dev-card observations">
+    <div class="panel-top"><h2>Your last session</h2><span id="model-status">Checking AI…</span></div>
+    <p id="trace-hint">Start a session in this tab to see the proof time and what the browser sent. This panel never displays your token or prompt.</p>
+    <div id="session-trace" hidden>
+      <div><span>Browser proof</span><strong id="trace-ms"></strong></div>
+      <div><span>Access request</span><strong id="trace-signals"></strong></div>
+      <div><span>Chat replies</span><strong id="trace-messages"></strong></div>
+      <div><span>Last prompt included</span><strong id="trace-history"></strong></div>
+    </div>
+    <a class="dev-link" href="#workspace">Go to workspace <i data-lucide="arrow-up-right"></i></a>
+  </div>
+  <div class="dev-folds">
+    <details>
+      <summary>How to verify the results</summary>
+      <p>In Testnet mode the server generates a proof with a separate, paid sample pass. Stellar RPC simulates <code>verify_pass</code> on the deployed contract. No transaction is submitted and your pass is never used.</p>
+      <p>On a fresh installation without a sample pass, Local mode uses a temporary registry and the published verification key. It checks real proofs on this computer. It cannot establish that the contract accepted them. A Testnet connection failure won’t switch modes.</p>
+      <p>The replay test runs the same redemption code as chat. It tries the original proof again and generates a new proof for the same private slot. The slot comparison also tries another slot with the same pass and day. The last two checks try to generate proofs with invalid private inputs. The circuit stops them before a proof can reach Stellar.</p>
+      <p>The recorded purchase and public demo redemption have transaction receipts. The public demo uses a separate service ID. Ordinary sessions rely on the API’s SQLite record of used slots.</p>
+      <p id="browser-evidence"></p>
+      <h3>Check your own session</h3>
+      <p>In Chrome, open Developer Tools and choose Network. Send a harmless prompt with no session open. Look at the request names and fields. <code>redeem</code> sends a proof and five public values. Opt-in sponsored reporting adds a second proof and the shared group details. <code>chat</code> sends your message and recent exchanges. A second prompt in the same session needs only <code>chat</code>.</p>
+      <p>Keep request contents, headers and screenshots private. They can contain your text and a usable session token.</p>
+      <div class="resource-links">
+        <a href="/test-report" target="_blank" rel="noreferrer">Browser test report</a>
+        <a href="/receipts" target="_blank" rel="noreferrer">Deployment record</a>
+        <a href="/contract.rs" target="_blank" rel="noreferrer">Contract source</a>
+        <a href="/verification-key.json" target="_blank" rel="noreferrer">Verification key</a>
+      </div>
+    </details>
+    <details>
+      <summary>How a sponsor pays without taking the pass</summary>
+      <p>The recipient creates their own secret. The HQR1 code shares its public commitment with the sponsor. Paying for it on Stellar leaves the recipient in control of the pass. The sponsor can still associate the request with the payment.</p>
+      <p>Optional reports use an additional proof over a group of at least three funded passes. The API rebuilds this smaller tree from the registry and checks the same day, service, limit and one-use tag in both proofs. A group proof alone cannot replace the registry check.</p>
+      <p>The server records a session and increments its group counter together. The dashboard shows only completed UTC days. The service sees the group at redemption. Totals exclude sessions without consent and can’t be used as a bill or a count of people.</p>
+      <p><a href="#sponsors">Try sponsored access</a></p>
+    </details>
+    <details>
+      <summary>What the proof establishes</summary>
+      <p>A Groth16 proof shows that the sender knows the secret for an unexpired pass in the paid registry. It covers one of five slots. The verifier checks the registry, day and service before granting access.</p>
+      <dl class="signal-list">
+        <dt>Registry root</dt><dd>A recent snapshot of paid passes.</dd>
+        <dt>UTC day</dt><dd>The calendar day on which the slot is valid.</dd>
+        <dt>Daily limit</dt><dd>Five sessions per pass.</dd>
+        <dt>Service ID</dt><dd>1 for the AI service, 2 for public demo redemption.</dd>
+        <dt>One-use tag</dt><dd>The nullifier. Reusing the same pass, day, slot and service gives the same tag, so a copied backup cannot create extra sessions.</dd>
+      </dl>
+      <p>The verification key was set when the contract was deployed. The API also checks its local key against the deployment fingerprint. Private inputs include the secret, expiry, slot and tree path.</p>
+      <div class="resource-links"><a href="/rules" target="_blank" rel="noreferrer">Annotated circuit rules</a><a href="/pass_check.circom" target="_blank" rel="noreferrer">Circom source</a></div>
+    </details>
+    <details>
+      <summary>Integrate the API</summary>
+      <p>Use the same-origin client after generating a proof. Never send the backup, password or private inputs. Treat the returned token like a temporary password.</p>
+      <pre><code>import { redeem, ask } from '/client.js'
+
+const session = await redeem({ proof, publicSignals })
+const { reply } = await ask(session.token, 'What is Stellar?')</code></pre>
+      <p><code>POST /api/redeem</code> verifies the proof, records the tag and returns a token. <code>POST /api/chat</code> takes a bearer token, a message and up to two previous turns. A session ends after three replies, ten minutes or UTC midnight, whichever comes first.</p>
+      <p>401 means the session ended. 403 means the proof or policy failed. 409 means the slot is already spent. 429 means the service is busy. A model failure returns 503 and restores that message credit.</p>
+      <div class="resource-links"><a href="/client.js" target="_blank" rel="noreferrer">JavaScript client</a><a href="/api/health" target="_blank" rel="noreferrer">AI readiness</a></div>
+    </details>
+  </div>
+</section>

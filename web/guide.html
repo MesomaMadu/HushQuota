@@ -1,0 +1,75 @@
+<section id="guide" hidden aria-labelledby="guide-title">
+  <div class="title"><h1 id="guide-title">How to use HushQuota</h1>
+    <a class="link" href="#workspace">Workspace <i data-lucide="arrow-up-right"></i></a>
+  </div>
+  <div class="guide-layout">
+    <div class="guide-steps">
+      <article>
+        <div class="step-id">1</div>
+        <div><h2>Get a pass</h2>
+        <p>Workspace opens on Varial pass. Select Buy with Varial, connect your Testnet wallet and choose a unique backup password of at least 12 characters. Check the price and fees in Varial before you approve.</p>
+        <p>Choose Sponsored if someone else is paying. Both passes can stay in one browser. Switching locks the previous pass and clears its chat.</p>
+        <p>In <a href="#sponsors">Sponsors</a>, create a request. Save your encrypted file first. Send only the HQR1 code to a trusted sponsor. They paste it into Review payment, then pay once. Check funding or unlock the Sponsored pass to chat without a wallet.</p>
+        <p>Group reporting is optional. With at least three funded passes, the sponsor can create one shared HQG1 code. Enter it in Sponsors after unlocking to count future session starts until you lock, switch, reload or turn it off. Reports show totals for completed UTC days only.</p>
+        <p class="guide-tip">A purchase is public. Each new pass gets 30 UTC calendar days, counting the day you buy it.</p></div>
+      </article>
+      <article>
+        <div class="step-id">2</div>
+        <div><h2>Save your encrypted JSON file</h2>
+        <p>Your browser makes a new random secret for this pass. It sends a fingerprint of the secret to the contract and encrypts the secret on this device with a key derived from your password.</p>
+        <p>Download the backup after payment or later from Manage pass. Keep the encrypted file and password separately. The file contains no wallet key, password, chat or unused session balance.</p>
+        <details><summary>What’s in the file?</summary><p>The version and contract ID identify the format and deployment. A random salt helps derive the key from your password. A fresh value called an IV is used for encryption. The ciphertext is the protected pass secret with an integrity check. The browser uses PBKDF2 with SHA-256 and 600,000 rounds, then AES-256-GCM.</p></details></div>
+      </article>
+      <article>
+        <div class="step-id">3</div>
+        <div><h2>Send your first prompt</h2>
+        <p>Write a message or use a suggestion. Draft an email only writes a draft. You review it and send it in your own email app. Privacy Guard lets you review likely personal details before sending. It can miss sensitive information. Never paste a wallet seed, pass password or backup into chat.</p>
+        <details><summary>Try a private draft</summary>
+          <p>Type “Thank Maple Studio for the feedback.” Select Maple Studio, choose Hide details, select Client and press Hide this detail. When you send, the preview should say “Thank [Client 1] for the feedback.”</p>
+          <p>Your browser puts the original words back in the reply wherever the AI kept the label. Green highlights show what was restored. Earlier messages are filtered again on follow-ups. This can’t undo past requests. Add other spellings separately and inspect the preview.</p>
+          <p>The labels stay in this tab until you clear chat, lock, switch passes or refresh. Automatic email and key redactions stay hidden. The server still reads the rest of the text.</p></details>
+        <ol>
+          <li>Your browser reads the shared pass registry and today’s used tags. It finds your pass and an unused slot locally.</li>
+          <li>It sends a proof and five public values to the API. If you opt in to reporting, it also sends a group proof and group details. The server verifies them, records the one-use tag and issues a temporary token. This spends one session.</li>
+          <li>The AI receives the message and up to two earlier exchanges in that session. It runs on the app server. Later messages use the same token until the session ends.</li>
+        </ol>
+        <p>Start session also uses a slot, even before you send a prompt. Clear chat erases the conversation and its context. It keeps an open session and its remaining replies.</p>
+        <p>Qwen is a small model running on the server that hosts HushQuota. Try short prompts and check facts in its drafts. If an answer loops or gets cut off, the service retries once. If generation still fails, you keep the message credit and the session timer continues.</p>
+        <button id="try-example" class="example"><i data-lucide="sparkles"></i>Try a safe example in chat</button>
+        <small>This only fills the message box. You decide when to send.</small></div>
+      </article>
+      <article>
+        <div class="step-id">4</div>
+        <div><h2>Unlock or restore</h2>
+        <p>On this browser, select Unlock pass, enter the backup password and press Enter or click Unlock pass. On another device, open the same deployment, choose Restore pass, select the JSON file and enter that password. If a pass is already saved there, download its backup first, then use Manage pass and Restore another pass.</p>
+        <p>Decryption happens in your browser. The server’s spent tags determine how many slots remain. Copies share the same allowance and the original still works. Reloading or locking ends access to the current chat session.</p>
+        <p class="guide-tip">If you lose the file but still have the pass in this browser, download it again. If you lose the password or every copy of the encrypted file, a wallet receipt cannot recover the pass.</p></div>
+      </article>
+    </div>
+    <div class="guide-side">
+      <article class="terms">
+        <h2>One pass</h2>
+        <dl>
+          <div><dt>Price</dt><dd>1 Testnet XLM</dd></div>
+          <div><dt>Validity</dt><dd>30 UTC days</dd></div>
+          <div><dt>Daily sessions</dt><dd>5</dd></div>
+          <div><dt>Replies per session</dt><dd>3</dd></div>
+          <div><dt>Session length</dt><dd>Up to 10 min</dd></div>
+        </dl>
+        <p>Sessions end after ten minutes or at 00:00 UTC, whichever comes first. Starting a session changes 5/5 to 4/5. After the first reply, you have two left in that session.</p>
+      </article>
+      <article class="dev-card">
+        <h2>Show the difference</h2>
+        <p>Open the purchase receipt. Disconnect the wallet, then ask a question. In Developers, compare the public payment with what the chat request contains.</p>
+        <p>Run the six checks without spending a session. For a wallet-free chat, select Open demo in Developers. Buying a demo pass uses free Testnet XLM and creates a public payment.</p>
+        <p>Already have a Main pass? Select Open saved demo to unlock it. On another device, choose Open demo and Restore pass, then use your original JSON file and password. Exit demo returns to your previous pass.</p>
+        <a class="dev-link" href="#developers">Open Developers <i data-lucide="arrow-up-right"></i></a>
+      </article>
+      <article class="dev-card">
+        <h2>Where privacy ends</h2>
+        <p>The service can read prompts and link messages within a session. Timing, IP addresses and a small group of buyers can still identify people.</p>
+        <a class="dev-link" href="#privacy">See the privacy limits <i data-lucide="arrow-up-right"></i></a>
+      </article>
+    </div>
+  </div>
+</section>

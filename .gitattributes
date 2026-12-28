@@ -1,0 +1,5 @@
+# Preserve the exact bytes used for the deployed verification key fingerprint.
+docs/verification_key.json -text
+public-prover/*.zkey binary
+public-prover/*.wasm binary
+web/*.png binary

@@ -1,0 +1,21 @@
+{
+  "network": "Stellar Testnet",
+  "protocol": 30,
+  "contract": "CBEVXBVYX56LERGKU3ROE5QCUQ6FUQRGWEDQSEIZPB7VYPJWOY25MGFF",
+  "checkedAt": "2026-12-27T23:40:13.623Z",
+  "mode": "Read-only RPC simulation",
+  "method": "purchase",
+  "submittedTransactions": 0,
+  "registryBefore": 4,
+  "registryAfter": 4,
+  "capacity": 256,
+  "remaining": 252,
+  "checks": {
+    "requestDecoded": true,
+    "expectedPosition": true,
+    "expiryMatches": true,
+    "merkleRootMatches": true,
+    "recipientCanFindSimulatedPass": true,
+    "simulatedPassAbsentFromLedger": true
+  }
+}

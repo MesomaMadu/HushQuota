@@ -1,0 +1,17 @@
+{
+  "contract": "CBEVXBVYX56LERGKU3ROE5QCUQ6FUQRGWEDQSEIZPB7VYPJWOY25MGFF",
+  "day": 20814,
+  "browser": "159.0.8154.113",
+  "provingMs": 1772,
+  "local": [
+    "slot=5 rejected",
+    "slot=6 rejected",
+    "day=expiry rejected",
+    "day>expiry rejected",
+    "SQLite issue and reject replay"
+  ],
+  "testnetSimulation": [
+    "accept browser proof",
+    "reject altered day"
+  ]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>HushQuota · Private AI</title>
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/sponsors.css"><link rel="icon" href="/mark.svg">
+<script defer src="/snark.js"></script><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="/" class="brand"><img src="/mark.svg" width="34" height="34" alt="">HushQuota</a>
+<nav aria-label="Navigation">
+<a href="#workspace"><i data-lucide="panels-top-left"></i>Workspace</a>
+<a href="#sponsors"><i data-lucide="ticket"></i>Sponsors</a>
+<a href="#privacy"><i data-lucide="shield-check"></i>Privacy</a>
+<a href="#developers"><i data-lucide="code-xml"></i>Developers</a>
+</nav>
+<button id="wallet" aria-haspopup="dialog"><span id="wallet-label">Connect Varial</span></button>
+</div></header>
+<main class="wrap">
+<div id="test-mode" hidden>Test workspace · Your original pass is separate. <a href="/app">Return to main workspace</a></div>
+<section id="workspace">
+<div class="title"><h1>Workspace</h1><a id="help" href="#guide" class="link"><i data-lucide="circle-help"></i>How it works</a></div>
+<div class="grid">
+<aside>
+<div id="pass-picker" role="group" aria-label="Choose a pass">
+<button id="varial-pass" aria-pressed="true">Varial pass</button>
+<button id="sponsored-pass" aria-pressed="false">Sponsored</button>
+</div>
+<div id="demo-controls" role="group" aria-label="Demo pass" tabindex="-1" hidden>
+<span><i data-lucide="ticket"></i>Demo pass</span>
+<button id="exit-demo">Exit demo</button>
+</div>
+<div class="ticket">
+<div class="art" id="ticket-art"></div>
+<div class="ticket-head"><span><i data-lucide="ticket"></i> AI PASS</span><span id="badge">30 DAYS</span></div>
+<div class="ticket-copy"><div id="ticket-number">5<span> / day</span></div><strong id="allowance">Private AI sessions</strong></div>
+<div class="tear"></div>
+<div class="ticket-foot"><div><small id="price-label">PASS PRICE</small><strong id="price">1 XLM</strong></div><div id="barcode" aria-hidden="true"></div></div>
+</div>
+<div id="reset-time" title="Daily reset at 00:00 UTC"></div>
+<div class="actions">
+<button id="buy" class="dark wide">Buy with Varial <i data-lucide="arrow-up-right"></i></button>
+<button id="restore" class="plain wide"><i data-lucide="rotate-ccw"></i> Restore pass</button>
+</div>
+<a id="sponsored-options" href="#sponsors" hidden>Group reporting is off</a>
+<div class="details"><h3>Session details</h3>
+<p><i data-lucide="messages-square"></i>3 replies per session</p>
+<p><i data-lucide="clock-3"></i>Up to 10 minutes per session</p>
+
+</div>
+</aside>
+<article class="chat">
+<div class="chat-head"><strong><i data-lucide="message-square"></i>Private chat</strong><div class="row"><span id="status">Qwen 2.5</span><button class="square" id="clear" aria-label="Clear chat" title="Clear chat"><i data-lucide="trash-2"></i></button></div></div>
+<div id="thread">
+<div id="welcome">
+<div id="orb"></div>
+<h2>What’s on your mind?</h2>
+<p>Chat with Qwen without sharing your wallet address.</p>
+<div class="chips">
+<button data-prompt="Explain zero-knowledge proofs in simple terms."><i data-lucide="lightbulb"></i>Explain ZK proofs</button>
+<button data-prompt="Suggest three ideas for a useful weekend project."><i data-lucide="sparkles"></i>Brainstorm ideas</button>
+<button id="email-example" data-prompt="Help me draft a short, friendly email about "><i data-lucide="pen-line"></i>Draft an email</button>
+</div>
+</div>
+<div id="messages" role="log" aria-live="polite"></div>
+</div>
+<div class="chat-bottom">
+<div id="notice" role="status" tabindex="-1"></div>
+<form id="composer"><textarea aria-label="Message" id="prompt" spellcheck="false" autocomplete="off" maxlength="1600" rows="2" placeholder="Ask anything…"></textarea>
+<div class="row"><div class="draft-tools"><button type="button" id="guard" aria-pressed="true"><i data-lucide="shield-check"></i><span>Privacy Guard on</span></button>
+<button type="button" id="hide-details" aria-haspopup="dialog" title="Hide names or client details before sending"><i data-lucide="eye-off"></i><span>Hide details</span></button></div><button class="dark square send" aria-label="Send message" id="send"><i data-lucide="arrow-up"></i></button></div></form>
+<small class="footnote"><i data-lucide="lock-keyhole"></i>Refreshing ends this chat session</small>
+</div>
+</article></div></section>
+<section id="privacy" hidden>
+<div class="title"><h1>Privacy center</h1></div>
+<div class="sheet"><h2>Who sees what?</h2><p>Your payment is public. The access proof keeps your wallet address out of the chat request.</p>
+<h3>Stellar Testnet</h3><p>The ledger shows the buyer, payment, time and pass commitment. The browser downloads the same ordered registry as other clients and builds a private membership proof.</p>
+<h3>Redemption service</h3><p>The verifier sees a shared root, UTC day, quota, service ID and a single-use tag. A session token connects up to three messages. The server stores a token hash and quota in SQLite. Browsers download the same sorted list of today’s hashed redemption tags. Your browser computes which slots belong to your pass. The list shows total usage and changes over time.</p>
+<h3>AI hosting</h3><p>Qwen 2.5 runs on the machine hosting this app. The server receives the outgoing prompt and recent context in memory. Privacy Guard previews likely email addresses, phone numbers, Stellar addresses and some keys and HushQuota codes. It can miss sensitive details. Use Hide details for names, clients and places. This replaces exact phrases in outgoing text and recent context. Placeholders that survive in a reply are restored in your browser. A name sent before you marked it can’t be taken back.</p>
+<h3>What can still identify me?</h3><p>Network operators may observe your IP address and timing. A small registry, a distinctive prompt or an unusual root can narrow the possible buyers. A demo pass gives no guarantee of anonymity.</p>
+<h3>Sponsored access</h3><p>Share only your HQR1 request code with a trusted sponsor. It contains the public pass commitment, so the person who receives it can connect your request to a purchase. Never share the backup or password. Group reporting is optional and turns off when you lock, switch or reload. When on, a second proof and the shared group details accompany each new session. The service can associate that session with the group. Sponsor reports only show combined session starts for completed UTC days. Small groups can still reveal patterns. Sponsor records include private report keys stored in this browser. Use a separate profile on a shared computer.</p>
+<h3>Wallet connection</h3><p>Use Varial to buy your own pass. The wallet address stays in page memory and is used for Testnet requests. Disconnect in the wallet menu when finished. Reloading forgets the address here, but Varial may remember site permission.</p>
+<h3>On this device</h3><p>The encrypted pass stays in this browser. Anyone with your backup and password can spend the same slots. Restoring doesn't revoke other copies. Clearing browser data without a backup loses access.</p>
+<button class="plain" id="forget" hidden>Remove pass from this browser</button></div></section>
+<!-- sponsors -->
+<!-- developers -->
+<!-- guide -->
+</main>
+<dialog id="modal"><div class="modal-title"><h2 id="modal-title"></h2><button class="square" aria-label="Close" id="close"><i data-lucide="x"></i></button></div><div id="body"></div><div role="alert" id="error"></div></dialog>
+</body></html>

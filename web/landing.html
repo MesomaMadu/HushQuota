@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>HushQuota · Private AI with one prepaid pass</title>
+<meta name="description" content="One payment on Stellar Testnet gives you five private AI sessions a day for 30 days. No email or wallet login at chat time.">
+<link rel="icon" href="/mark.svg">
+<link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing.css">
+<script type="module" src="/landing.js"></script>
+</head>
+<body>
+<div class="hero" id="home">
+<div class="sky"></div>
+<header class="limit">
+<a href="#home" class="wordmark"><img src="/mark.svg" alt="" width="36" height="36">HushQuota</a>
+<nav id="nav" aria-label="Navigation">
+<a href="#home">Home</a><a href="#features">Features</a><a href="#steps">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+</nav>
+<a class="button night small" href="/app">Open app <i data-lucide="arrow-up-right"></i></a>
+<button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation"><i data-lucide="menu"></i></button>
+</header>
+<div class="intro">
+<h1>Private AI chat with<br>one prepaid pass.</h1>
+<p>Pay once on Stellar. Chat daily without sharing your wallet address.</p>
+<div class="buttons">
+<a href="/app" class="button green">Get started <i data-lucide="arrow-up-right"></i></a>
+<a href="#steps" class="button line">How it works <i data-lucide="arrow-down"></i></a>
+</div>
+</div>
+<div class="stage">
+<div class="preview" aria-hidden="true" inert>
+<div class="mini-bar"><span class="wordmark"><img src="/mark.svg" width="29" height="29" alt="">HushQuota</span>
+<div><span><i data-lucide="panels-top-left"></i>Workspace</span><span><i data-lucide="shield-check"></i>Privacy</span><span><i data-lucide="code-xml"></i>Developers</span></div>
+<small>Connect Varial</small></div>
+<div class="mini-main">
+<div class="mini-title">Workspace <small><i data-lucide="circle-help"></i>How it works</small></div>
+<div class="mini-grid"><div class="sample-ticket">
+<div id="ticket-art"></div>
+<div class="spread"><span><i data-lucide="ticket"></i> AI PASS</span><span>ACTIVE</span></div>
+<strong>4 <small>/ 5</small></strong><p>Sessions left today</p>
+<div class="stub"><span>VALID THROUGH</span><b id="sample-expiry">30 days</b></div>
+</div>
+<div class="sample-chat">
+<div class="spread"><span><i data-lucide="message-square"></i>Private chat</span><small>3 left · 10 min<i data-lucide="trash-2"></i></small></div>
+<div class="sample-convo"><div id="orb"></div><b>What’s on your mind?</b><p>Chat with Qwen without sharing your wallet address.</p></div>
+</div></div></div></div>
+<div class="floater f1"><i data-lucide="shield-check"></i>Proof verified</div>
+<div class="floater f2"><i data-lucide="wallet"></i>Wallet disconnected</div>
+<div class="floater f3"><i data-lucide="lock-keyhole"></i>Encrypted pass</div>
+<div class="floater f4"><i data-lucide="sparkles"></i>Qwen AI</div>
+</div>
+</div>
+<main>
+<div class="strip limit"><p>Built with</p>
+<span><i data-lucide="orbit"></i>Stellar</span>
+<span><i data-lucide="blocks"></i>Soroban</span>
+<span><i data-lucide="binary"></i>Circom</span>
+<span><i data-lucide="cpu"></i>Qwen</span>
+</div>
+<section id="features" class="limit reveal">
+<h2>What stays private<br>when you chat?</h2>
+<p class="lead">Your pass proves you have access. Your wallet stays out of the conversation.</p>
+<div class="bento">
+<article class="a"><h3>Proof on your device</h3><p>Your browser proves access without sending your pass secret.</p>
+<div class="paper"><div class="spread"><strong>Access check</strong><i data-lucide="shield-check"></i></div><div class="tiny"><i data-lucide="check"></i>Valid membership</div><div class="tiny"><i data-lucide="check"></i>Unused daily slot</div></div>
+</article>
+<article class="b"><h3>Portable backup</h3><p>Move your pass to another device with a file and password.</p>
+<div class="paper backup"><i data-lucide="file-lock-2"></i><div><b>hushquota-pass.json</b><small>Encrypted backup</small></div><i data-lucide="download"></i></div></article>
+<article class="c"><h3>Privacy Guard</h3><p>Review common personal details before sharing a message with the model.</p>
+<div class="paper guard"><strong><i data-lucide="shield-check"></i> Review your message</strong>
+<small>Original draft</small><p>Write an email to <mark>sam@example.com</mark> about our meeting.</p><small>What the model sees</small><p>Write an email to <mark>[email]</mark> about our meeting.</p><div>Send redacted message</div></div></article>
+<article class="d"><div><h3>Self-hosted AI</h3><p>Qwen runs on HushQuota’s server. It receives your prompt. Your chat clears on refresh.</p></div>
+<div class="paper machine"><i data-lucide="cpu"></i><div><b>Qwen 2.5</b><small>Self-hosted model</small></div><b class="signal"></b></div></article>
+</div>
+<a class="more" href="/app#privacy">Explore the privacy limits <i data-lucide="arrow-up-right"></i></a>
+</section>
+<section class="limit reveal" id="steps">
+<h2>From payment to first prompt</h2>
+<p class="lead">Pay with Varial or ask someone to sponsor your pass.</p>
+<div class="walk">
+<div class="illustration"><div class="walkart" aria-hidden="true"><div id="symbol"></div><h3 id="visual-title"></h3><p id="visual-body"></p></div></div>
+<div class="choices">
+<button data-step="0" aria-pressed="true"><span>01</span><div><strong>Get your pass</strong><p>Approve 1 Testnet XLM in Varial or share a request code with a sponsor.</p></div></button>
+<button data-step="1" aria-pressed="false"><span>02</span><div><strong>Save your backup</strong><p>Download your encrypted file. Keep the password separately so you can restore access.</p></div></button>
+<button data-step="2" aria-pressed="false"><span>03</span><div><strong>Start a private session</strong><p>Send a prompt. Your browser generates a proof, and the verifier opens a session without requesting your wallet address.</p></div></button>
+</div>
+</div>
+</section>
+<section class="limit pricing reveal" id="pricing">
+<div><h2>One pass.<br>Thirty days.</h2><p class="lead">Five sessions each day, with a fresh allowance at midnight UTC. No auto-renewal.</p>
+<a class="button line sponsor-cta" href="/app#sponsors">Request or sponsor a pass <i data-lucide="arrow-up-right"></i></a></div>
+<div class="plan"><small>STELLAR TESTNET</small><h3>1 XLM <span>per pass</span></h3>
+<p><i data-lucide="check"></i> 3 messages per session</p>
+<p><i data-lucide="check"></i> 10 minutes or until midnight UTC</p>
+<p><i data-lucide="check"></i> No daily blockchain fee</p>
+<a href="/app" class="button night">Get a pass <i data-lucide="arrow-up-right"></i></a>
+</div></section>
+<section class="limit reveal" id="faq">
+<h2>Questions, answered</h2>
+<details><summary>Do I need my own Stellar wallet?</summary><p>Use Varial to pay for your own pass, or choose <a href="/app#sponsors">Sponsored</a> to let someone else pay. You can also try the wallet-free demo in <a href="/app#developers">Developers</a>.</p></details>
+<details><summary>Can anyone link my payment to my chat?</summary><p>The purchase is public. Your proof omits the wallet address and payment ID. A small group of buyers, network metadata, timing or details in your message can still identify you. This demo does not promise anonymity.</p></details>
+<details><summary>What if I lose my device?</summary><p>Select the same pass in the app and choose Restore pass. For a demo pass, open the demo in Developers first. Select the encrypted backup and enter its password. Both copies share the same allowance. The original still works. Without the file and password, a wallet receipt alone cannot restore access.</p></details>
+<details><summary>Can my organization pay for my pass?</summary><p>Yes. Open <a href="/app#sponsors">Sponsors</a> and share your request code. You keep the password and encrypted file. A group of at least three funded passes can opt into daily reports. The sponsor sees combined session starts for completed UTC days. The service still sees your prompts.</p></details>
+<details><summary>Can I integrate this into my own service?</summary><p>Yes. The demo includes a small client module and proof verifier. Read the <a href="/app#developers">developer guide</a> for request formats, responses and the Testnet deployment.</p></details>
+</section>
+</main>
+<footer><div class="limit"><a href="#home" class="wordmark"><img src="/mark.svg" width="30" height="30" alt="">HushQuota</a><a href="/app#privacy">Privacy</a><a href="/app#developers">Developers</a><a href="#home">Back to top ↑</a></div></footer>
+</body></html>
