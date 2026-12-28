@@ -15,7 +15,8 @@ export function hosted(route,{model={ready:true},demoCheck}={}){
   const production=process.env.VERCEL_ENV==='production';
   const prefix=production?'production':'preview';
   const gate=hostedGate(policy,privateStore('hushquota/'+prefix+'/sessions-v1.sqlite'),
-    production?carryover(process.env.HUSHQUOTA_MIGRATED_USAGE):null);
+    production?carryover(process.env.HUSHQUOTA_MIGRATED_USAGE):null,
+    (method,stage,kind)=>console.error('Quota operation failed',method,stage,kind));
   const handler=createHandler({gate,model,demoCheck,snapshot:policy.snapshot,
     hosted:{route,hosts:deploymentHosts(process.env)}});
   // Bound bursts per warm instance, without storing IP addresses or cookies.

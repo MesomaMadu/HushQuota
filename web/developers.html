@@ -17,9 +17,9 @@
         <li data-test="valid"><div>Valid sample pass<small>Proof verification</small></div></li>
         <li data-test="changed"><div>Changed one-use tag<small>Proof verification</small></div></li>
         <li data-test="otherKey"><div>Proof made with a different key<small>Proof verification</small></div></li>
-        <li data-test="replay"><div>Same slot claimed twice<small>Temporary local database</small></div></li>
-        <li data-test="slot"><div>Sixth session in one day<small>Local circuit</small></div></li>
-        <li data-test="expiry"><div>Expired pass<small>Local circuit</small></div></li>
+        <li data-test="replay"><div>Same slot claimed twice<small>Temporary database</small></div></li>
+        <li data-test="slot"><div>Sixth session in one day<small>Circuit rule</small></div></li>
+        <li data-test="expiry"><div>Expired pass<small>Circuit rule</small></div></li>
       </ol>
       <div id="check-note" role="status" aria-live="polite">The first case should pass. The other five should be blocked.</div>
     </div>
@@ -90,7 +90,7 @@
     <details>
       <summary>How to verify the results</summary>
       <p>In Testnet mode the server generates a proof with a separate, paid sample pass. Stellar RPC simulates <code>verify_pass</code> on the deployed contract. No transaction is submitted and your pass is never used.</p>
-      <p>On a fresh installation without a sample pass, Local mode uses a temporary registry and the published verification key. It checks real proofs on this computer. It cannot establish that the contract accepted them. A Testnet connection failure won’t switch modes.</p>
+      <p>Local sample mode checks real proofs against a temporary registry. Only Testnet simulation calls the deployed verifier. If Testnet is unavailable, the check stops.</p>
       <p>The replay test runs the same redemption code as chat. It tries the original proof again and generates a new proof for the same private slot. The slot comparison also tries another slot with the same pass and day. The last two checks try to generate proofs with invalid private inputs. The circuit stops them before a proof can reach Stellar.</p>
       <p>The recorded purchase and public demo redemption have transaction receipts. The public demo uses a separate service ID. Ordinary sessions rely on the API’s SQLite record of used slots.</p>
       <p id="browser-evidence"></p>

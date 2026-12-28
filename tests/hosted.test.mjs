@@ -71,8 +71,11 @@ test('cutover imports only today’s markers, and unavailable storage never gran
   await assert.rejects(migrated.redeem(proof),/Already redeemed/);
   assert.throws(()=>carryover('{"spent":["bogus"]}'),/Invalid/);
   let writes=0;
-  const broken=hostedGate(policy,{...store,commit:async()=>{writes++;throw Error('Offline')}});
-  await assert.rejects(broken.redeem(proof),/Offline/);
+  const events=[];
+  const broken=hostedGate(policy,{...store,commit:async()=>{writes++;throw Error('Offline')}},null,
+    (...event)=>events.push(event));
+  await assert.rejects(broken.redeem(proof),{message:'Offline',quotaStage:'commit'});
+  assert.deepEqual(events,[['redeem','commit','Unavailable']]);
   assert.equal(writes,1);
   assert.deepEqual((await broken.usage()).spent,[]);
   advance(86400000);

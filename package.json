@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Prepaid AI sessions on Stellar Testnet with private daily proofs",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "24.x"
   },
   "scripts": {
     "setup:circuit": "node scripts/setup.mjs",

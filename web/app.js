@@ -222,7 +222,7 @@ function bindWalletCheck(){
   else detectVarial().then(found=>{
     if(checking||!status.isConnected)return;
     status.textContent=found?'Varial detected. Connect to use your Testnet account.':
-      'No response from Varial. Use the browser profile where it’s installed, allow access to this site and reload. The T3 preview uses a separate browser.';
+      'No response from Varial. Use the browser profile where it’s installed, allow access to this site and reload.';
     if(!found)check.textContent='Retry wallet check';
   });
   action('check-wallet',async()=>{
@@ -478,7 +478,7 @@ async function run(prepared){
     }
     if(!session||session.expires<=Date.now())await withPassLock(startSession);
     if(!message){$('prompt').focus();return}
-    notice('Thinking locally…');
+    notice(onDevice?'Thinking locally…':'Qwen is writing a reply…');
     const active=session;
     // A preview can straddle session expiry. Keep earlier context out of
     // a newly opened session, even when the user approved an older preview.

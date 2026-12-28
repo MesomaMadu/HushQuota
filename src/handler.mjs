@@ -109,6 +109,9 @@ export function createHandler({gate,snapshot,model,demoCheck,hosted}){
             return json(403,{error:'Group proof failed. Review the code or turn off reporting in Sponsors. No session was spent.'});
           if(/Invalid proof|canonical|policy|Unknown registry|Day changed/.test(e.message))
             return json(403,{error:'Proof or policy check failed. Refresh your proof.'});
+          if(e.quotaStage)return json(503,{error:e.quotaStage==='commit'?
+            'Couldn’t confirm the session. Check your balance before trying again.':
+            'Your balance is unavailable. Please try again shortly.'});
           return json(503,{error:'Unable to verify against Testnet. Try again.'});
         } finally{verifying--}
       }
