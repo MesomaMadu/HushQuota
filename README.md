@@ -12,7 +12,7 @@ An organization can also fund someone else's pass. The recipient sends a request
 
 ## Run locally
 
-Use Node.js 24 with npm in the project directory. Install the locked dependencies once with `npm ci`. Then start the demo with one command.
+Use Node.js 26 with npm in the project directory. Install the locked dependencies once with `npm ci`. Then start the demo with one command.
 
 ```sh
 npm run demo
@@ -117,7 +117,7 @@ The browser check uses Chrome by default. To use installed Edge instead, set `$e
 
 The quick start reuses the published contract. Follow this section only for an independent deployment, starting in a separate directory with no generated build files.
 
-1. Install Node 24, Rust with the `wasm32v1-none` target, and Stellar CLI 30.0.1. The tested Rust host was 1.94.1 on Windows GNU. Install a working host linker. On Windows place the [Circom 2.2.3 Windows binary](https://github.com/iden3/circom/releases/tag/v2.2.3) at `.tools/circom.exe`. Its SHA-256 is `e43f132ee6f0aa79b705beceb59c2a7e6a54d7bdeab917ca34e9fc1951d185e1`. Other platforms use the locked npm compiler. Only Windows was exercised.
+1. Install Node 26, Rust with the `wasm32v1-none` target, and Stellar CLI 30.0.1. The tested Rust host was 1.94.1 on Windows GNU. Install a working host linker. On Windows place the [Circom 2.2.3 Windows binary](https://github.com/iden3/circom/releases/tag/v2.2.3) at `.tools/circom.exe`. Its SHA-256 is `e43f132ee6f0aa79b705beceb59c2a7e6a54d7bdeab917ca34e9fc1951d185e1`. Other platforms use the locked npm compiler. Only Windows was exercised.
 2. Run `npm ci` followed by `npm run setup:circuit` once in an empty build directory. It generates new Testnet keys. Keep the outputs associated with the deployment. Running setup again creates a different key, so the script refuses to overwrite an existing proving key.
 3. Run `npm run verify:setup`, then `npm test`. Build the contract with `npm run build:contract` on Windows or `stellar contract build` elsewhere. The Windows script supports the project's local w64devkit installation.
 4. Run `npm run testnet` for a new deployment. It checks the Testnet passphrase and Protocol 30, creates two disposable Friendbot accounts, uploads Wasm, deploys the contract, buys one pass and submits a public demo redemption. It writes public evidence in the docs directory. The transaction journal records each hash before submission. If a transaction is uncertain the script polls its existing hash and stops on failure. Check the ledger before attempting a replacement.
@@ -146,9 +146,11 @@ The legacy Rust package and Wasm filename remain unchanged to preserve the exist
 
 ## Hosted Testnet demo
 
+Run `npm run test:hosted` to compare the public proof files with your checkout, check AI readiness, and run the six checks and sponsor trial. This command never requests a payment or sends a chat prompt. For a browser chat with the single-thread model settings and a temporary registry, run `npm run test:ai -- --local --hosted-cpu` after installing the weights and building the client.
+
 The [public source](https://github.com/MesomaMadu/HushQuota) includes the [Vercel settings](vercel.json). This is a noncommercial hackathon demo. Free hosting has usage limits, and the first answer after inactivity can be slow.
 
-1. Import the repository on Vercel using Node 24. The build checks the public proving files and model checksum. Only the files listed in [build-hosted.mjs](scripts/build-hosted.mjs) go into the public site. The chat function runs Qwen on the server, so the host can see submitted text and network metadata. No separate inference API key is needed.
+1. Import the repository on Vercel using Node 26. The build checks the public proving files and model checksum. Only the files listed in [build-hosted.mjs](scripts/build-hosted.mjs) go into the public site. The chat function runs Qwen on the server, so the host can see submitted text and network metadata. No separate inference API key is needed.
 2. Connect a private Vercel Blob store to the project. Each quota change reads the current database, applies the operation in a private temporary directory and saves only if the version still matches. Contending requests retry on a version conflict. Storage failures stop access. This small snapshot design trades throughput for simplicity. Never delete or roll back the active store to reset a session.
 3. Optionally set `HUSHQUOTA_TESTNET_SAMPLE` as a sensitive production variable containing only the disposable sample's 31-byte pass secret in hexadecimal. The isolated check worker uses this for read-only Testnet verification. Without it the worker uses a temporary registry. Keep wallet keys, user backups, passwords, live tokens and setup randomness off the server and out of Git.
 4. For a one-time migration, `HUSHQUOTA_MIGRATED_USAGE` can hold the previous service's `/api/usage` JSON for the current UTC day. Only the day and hashed markers are required. The import stops applying at the next UTC midnight. No session token transfers.
@@ -164,4 +166,4 @@ The API restricts browser origins to the current deployment hosts. Preview and p
 - The proving key and witness Wasm are required for proving. Only the three public files in `public-prover` are packaged. Private fixtures, the development build folder and downloaded tools are excluded from Git. The public verification key alone cannot create proofs.
 - The sponsor flow has client-side duplicate checks. Two independent sponsors can still race to pay for one request. A group of three funded passes can include multiple passes held by one person. Reports are voluntary and unsuitable for billing.
 - The buyer's public payment, timing, small anonymity sets, IP address and prompt content can identify a user. Proofs do not hide network metadata or make the provider forget requests. The explicit public audit is for dummy proofs only.
-- Node 24.14.1 labels its built-in SQLite implementation experimental. A real-money deployment would need a scalable transactional database, stronger abuse controls, contract lifetime monitoring, reviewed setup parameters and a security review.
+- The service uses Node’s built-in SQLite implementation. A real-money deployment would need a scalable transactional database, stronger abuse controls, contract lifetime monitoring, reviewed setup parameters and a security review.

@@ -24,7 +24,7 @@ const gate=openGate(':memory:',policy);
 const sample='Suggest three ideas for a useful weekend project.';
 const exerciseFailure=!purchase&&!localAI;
 let calls=0;
-const model={ready:true,run:localAI?await loadModel():async message=>{
+const model={ready:true,run:localAI?await loadModel(undefined,{hosted:process.argv.includes('--hosted-cpu')}):async message=>{
   if(++calls===1&&exerciseFailure)return 'DIY'.repeat(140);
   return '**Test response** to '+message+'\n\nUse `shelf` and <b>plain text</b>.';
 }};

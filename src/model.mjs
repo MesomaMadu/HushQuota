@@ -1,13 +1,15 @@
 import {generateReply} from './replies.mjs';
 import {selectedWeights,verifyModel} from './weights.mjs';
 
-export async function loadModel(artifact=selectedWeights()){
+export async function loadModel(artifact=selectedWeights(),{hosted=false}={}){
   await verifyModel(artifact);
   const {getLlama,LlamaChatSession}=await import('node-llama-cpp');
   const llama=await getLlama({gpu:false,build:'never'});
-  const model=await llama.loadModel({modelPath:artifact.path});
+  // On the single-CPU hosted instance, read the weights once at warm-up.
+  // Don't fault model pages from the deployment filesystem during generation.
+  const model=await llama.loadModel({modelPath:artifact.path,...hosted&&{useMmap:false}});
   return async (message,history=[],cancel)=>{
-    const timeout=AbortSignal.timeout(75000);
+    const timeout=AbortSignal.timeout(hosted?100000:75000);
     const signal=cancel?AbortSignal.any([timeout,cancel]):timeout;
     const drafting=/\b(?:e-?mail|invitation|invite|memo|letter|thank[- ]you note|draft|write a (?:short )?note)\b/i.test(message);
     const hasLabels=/\[(?:Person|Client|Place|Detail) \d+\]/.test(message);
@@ -49,7 +51,7 @@ export async function loadModel(artifact=selectedWeights()){
       notes.length?'Explain the supplied facts in two plain sentences. Use the pass as a concrete example. Avoid analogies.':
       'Answer directly in plain text. Stay under 85 words. For lists, give exactly the requested number of items, one practical idea per line.';
     return generateReply(async({retry,signal,onTextChunk})=>{
-      const context=await model.createContext({contextSize:4096,threads:4});
+      const context=await model.createContext({contextSize:4096,threads:hosted?1:4,...hosted&&{batchSize:128}});
       try {
         const session=new LlamaChatSession({
           contextSequence:context.getSequence(),

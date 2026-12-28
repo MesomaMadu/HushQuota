@@ -1,5 +1,3 @@
-import {buildPoseidon} from 'circomlibjs';
-
 export const DEPTH = 8;
 export const SLOTS = 5;
 export const API_SERVICE = 1;
@@ -8,6 +6,8 @@ export const FIELD = 21888242871839275222246405745257275088548364400416034343698
 export const utcDay = () => Math.floor(Date.now() / 86400000);
 
 export async function hasher() {
+  // Keep the proof library off the initial workspace and judge dashboard.
+  const {buildPoseidon}=await import('circomlibjs');
   const poseidon = await buildPoseidon('bn128');
   return (...values) => poseidon.F.toObject(poseidon(values.map(BigInt)));
 }

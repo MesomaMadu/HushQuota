@@ -7,7 +7,7 @@ async function post(path,data,token) {
   try{
     response=await fetch(path,{
       method:'POST',headers,credentials:'omit',body:JSON.stringify(data),
-      signal:AbortSignal.timeout(chat?95000:45000)
+      signal:AbortSignal.timeout(chat?135000:45000)
     });
     body=await response.json();
   }catch{

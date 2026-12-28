@@ -44,7 +44,10 @@ const modal=$('modal');
 const privateDraft=new PrivateDraft();
 let current=null,session=null,history=[],guard=true,busy=false,locked=false;
 let hashPromise;
-const getHash=()=>hashPromise??=hasher();
+const getHash=()=>hashPromise??=hasher().catch(()=>{
+  hashPromise=null;
+  throw Error('Couldn’t load the pass tools. Refresh the page and try again.');
+});
 const box=()=>localStorage.getItem(key);
 // Derive the five candidate tags locally. Only spent slots are counted, even
 // if another device redeemed them out of order or the backup was re-encrypted.
@@ -348,6 +351,8 @@ async function activate(pass,raw,original,keepDraft){
   (ready?draft:$('notice')).focus({preventScroll:true});
 }
 function recover(fromFile){
+  // Download the module while the visitor selects a backup or types a password.
+  void getHash().catch(()=>{});
   dialog(fromFile?'Restore a pass':'Unlock this pass',
     '<form id="unlock-form" method="dialog">'+
     (fromFile?'<p>Restoring copies the pass. Both devices share the same five daily slots. The original stays usable.</p><label>Encrypted backup<input id="file" type="file" accept=".json,application/json"></label>':'<p>Unlock your encrypted pass locally. Your password stays in this browser.</p>')+

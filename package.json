@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Prepaid AI sessions on Stellar Testnet with private daily proofs",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "setup:circuit": "node scripts/setup.mjs",
@@ -23,6 +23,7 @@
     "test:landing": "node scripts/check-landing.mjs",
     "test:developers": "node scripts/check-developers.mjs",
     "test:demo": "node scripts/check-pass.mjs --testnet",
+    "test:hosted": "node scripts/check-hosted.mjs",
     "test:sample": "node scripts/check-pass.mjs --local",
     "sample:testnet": "node scripts/setup-sample.mjs --buy-with-testnet-xlm",
     "test:replies": "node scripts/check-replies.mjs",

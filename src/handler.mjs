@@ -9,7 +9,7 @@ const files=new Map(Object.entries({
   'landing.html':'text/html; charset=utf-8','landing.css':'text/css','landing.js':'text/javascript',
   'inter.woff2':'font/woff2','sky.png':'image/png',
   'index.html':'text/html; charset=utf-8','style.css':'text/css','app.js':'text/javascript',
-  'client.js':'text/javascript','snark.js':'text/javascript','mark.svg':'image/svg+xml',
+  'client.js':'text/javascript','snark.js':'text/javascript','poseidon.js':'text/javascript','mark.svg':'image/svg+xml',
   'manrope.woff2':'font/woff2','space.woff2':'font/woff2','pass.wasm':'application/wasm',
   'pass.zkey':'application/octet-stream','rules':'text/plain; charset=utf-8','receipts':'application/json'
 }));

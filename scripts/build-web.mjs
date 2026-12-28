@@ -28,7 +28,11 @@ for(const [name,path] of Object.entries({
   'rules':'docs/CIRCOM_RULES.md','receipts':'docs/testnet.json'
 })) copyFileSync(path,dir+name);
 await build({entryPoints:['web/landing.js'],outfile:dir+'landing.js',bundle:true,platform:'browser',format:'esm',minify:true});
+await build({entryPoints:['node_modules/circomlibjs/src/poseidon_wasm.js'],outfile:dir+'poseidon.js',
+  bundle:true,platform:'browser',format:'esm',minify:true});
 await build({entryPoints:['web/app.js'],outfile:dir+'app.js',bundle:true,platform:'browser',
   format:'esm',minify:true,define:{'__CONTRACT__':JSON.stringify(info.contract)},
-  alias:{circomlibjs:'./node_modules/circomlibjs/src/poseidon_wasm.js'}});
+  plugins:[{name:'browser-poseidon',setup(api){
+    api.onResolve({filter:/^circomlibjs$/},()=>({path:'/poseidon.js',external:true}));
+  }}]});
 console.log('Built HushQuota for',info.contract);
