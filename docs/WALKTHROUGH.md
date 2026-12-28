@@ -2,36 +2,39 @@
 
 HushQuota lets people prepay for a limited number of AI sessions without signing in with a wallet whenever they chat. For example, a freelancer can draft a client message without putting their wallet address or the client's name into the model request. A service still needs to enforce its usage limit. HushQuota uses a proof and a one-use tag for that.
 
-This is a Stellar Testnet demo. On the public site, the AI runs on the server. Running the app locally keeps inference on your computer. No real funds or AI account are needed.
+Open [HushQuota](https://hushquota.vercel.app). You can check how it works without a wallet, payment or AI account. Chat runs on the server. The service sees the text you choose to send.
 
-## A short demo for judges
+## Check the proof without spending a session
 
-1. Open [Developers](https://hushquota.vercel.app/app#developers). Under Public receipts, show the pass contract, the 1 XLM purchase and the separate public redemption. Those are recorded Testnet transactions. They don't belong to the visitor.
-2. Choose Run six checks. Read the mode above the button. Testnet mode runs the first three checks against the deployed verifier through Stellar RPC simulation. Local mode uses a temporary registry and the public verification key. The other checks use a temporary SQLite database and the Circom circuit. The button never signs a transaction or spends your chat quota.
+1. Open [Developers](https://hushquota.vercel.app/app#developers) and choose Run six checks. Expect one valid proof to pass. A changed proof, a proof made with a different key, a repeated slot, a slot outside the daily allowance and an expired pass should all be rejected.
+2. Check the mode above the results. Stellar Testnet means the first three checks called the deployed verifier through read-only simulation. The other three check the replay database and circuit rules in isolation. Under Public receipts, inspect the original purchase and public redemption on Stellar.
 3. Read the comparison below the results. Slot A is accepted, slot B is accepted and a fresh proof for slot A is blocked. Two sessions were spent in the temporary database. The letters show which tags match. They aren't identifiers.
-4. In [Workspace](https://hushquota.vercel.app/app), unlock a Varial or Sponsored pass. For a wallet-free demo, choose Open demo in [Developers](https://hushquota.vercel.app/app#developers) and restore a pass or select Get demo pass. A new purchase makes a public Testnet payment. Disconnect the wallet if you used Varial. Type “Write a two-sentence thank-you note to Maple Studio for the feedback.” Select the words Maple Studio. Choose Hide details, select Client, then Hide this detail.
-5. Send. Check that the preview has replaced the name with `[Client 1]`. Confirm the edited message. The browser restores that label in the reply and highlights the restored text in green. If the model omits a placeholder, there is nothing for the browser to replace.
-6. Ask a follow-up such as “Make that warmer and keep it to two sentences.” Open Developers again. Your last session shows the time spent making the proof, the number of public values, completed replies and how much prior conversation went to the model. It contains no prompt or token.
-7. Compare the two counters. A new pass starts with 5/5 sessions. One session with two successful replies leaves 4/5 sessions and one reply in the open session. When you're done, lock the pass, then unlock with the same password. The spent session stays spent.
+4. Check the sponsor trial. Two sample sessions open and only one opts in to reporting. Today's total stays hidden. The trial advances a separate clock past midnight, and the sponsor sees one session. This uses sample data and makes no payment.
 
-For an organization demo, show the extra group trial below the copied-pass comparison. Two sample sessions open, one opts in, and only one appears when a separate test clock crosses midnight. To fund a real Testnet pass, follow [the two-profile walkthrough](SPONSORED_ACCESS.md). The trial itself never makes a payment.
+If live checks are unavailable, the [browser test](browser-check.json) and [Testnet receipts](testnet.json) show previous runs.
 
-If a live check is unavailable, show the recorded [browser test](browser-check.json) and [Testnet receipts](testnet.json) as historical evidence. A local test does not demonstrate a new on-chain execution.
+## Try a private draft
+
+1. Without a personal wallet, choose Open demo in [Developers](https://hushquota.vercel.app/app#developers), then Get demo pass. Save your encrypted backup. Creating a pass makes a public Testnet payment using free test XLM. If you already have a pass, unlock it in [Workspace](https://hushquota.vercel.app/app).
+2. Type “Write a two-sentence thank-you note to Maple Studio for the feedback.” Select the words Maple Studio. Choose Hide details, select Client, then Hide this detail.
+3. Send. Check that the preview has replaced the name with `[Client 1]`. Confirm the edited message. The browser restores that label in the reply and highlights the restored text in green. If the model omits a placeholder, there is nothing for the browser to replace.
+4. Ask a follow-up such as “Make that warmer and keep it to two sentences.” Open Developers again. Your last session shows the time spent making the proof, the number of public values, completed replies and how much prior conversation went to the model. It contains no prompt or token.
+5. Compare the two counters. A new pass starts with 5/5 sessions. One session with two successful replies leaves 4/5 sessions and one reply in the open session. When you're done, lock the pass, then unlock with the same password. The spent session stays spent.
 
 ## Getting and switching passes
 
-Use the same address, browser profile and workspace each visit. Your hosted browser storage is separate from `127.0.0.1` and `localhost`. To move a pass online, export the encrypted backup from its original browser and restore it with the password on the new site. The optional test workspace at `/app?test=1` has separate storage.
+Return to [Workspace](https://hushquota.vercel.app/app) in the same browser to unlock a saved pass. If you change devices, restore the encrypted backup with its password.
 
 - Varial pass is the default for new users. It lets you pay from your own funded Testnet account in the Chrome profile with Varial installed. Select Connect Varial and check the account and network. Connecting alone spends nothing. Check the price and fees in the extension before approving a purchase.
-- Sponsored lets someone else fund the pass you created. Send the HQR1 code to one sponsor. Keep the password and file. A separate HQG1 code is only for voluntary group reports.
+- Sponsored lets someone else fund the pass you created. Follow the [sponsor walkthrough](SPONSORED_ACCESS.md) and send the HQR1 code to one sponsor. Keep the password and file. A separate HQG1 code is only for voluntary group reports.
 - Every purchase has its own daily allowance. Restoring the same backup twice shares one allowance. Switching locks the previous pass, drops the session token and clears the chat, draft and hidden details. Download a separate backup for each purchase.
 - A pass lasts 30 UTC calendar days, including the purchase day. There is no automatic renewal. Use the displayed valid-through date. A late-night purchase still counts as the first calendar day.
 
-### Wallet-free testing and older Main passes
+### Try chat without a personal wallet
 
 In Developers, choose Open demo. You can restore a backup or choose Get demo pass, set a backup password and confirm Buy with free Testnet XLM. Stellar Friendbot funds a temporary wallet in your browser. A purchase transfers 1 Testnet XLM on the public ledger and uses one registry position. Simply opening the demo or running the six checks leaves the registry unchanged.
 
-If your Main pass is already saved, choose Open saved demo and unlock it with the same password. On another device, open the demo and choose Restore pass to use your original `hushquota-pass.json` file. Exit demo returns you to the previous workspace selection. The encrypted Varial and Sponsored passes stay separate.
+Choose Exit demo to return to your previous workspace. Your Varial and Sponsored passes stay separate.
 
 If payment confirmation is interrupted, keep the saved pass and check the transaction first. A confirmed payment can be unlocked. Replacing a pending pass without checking can leave you without its secret.
 
@@ -46,7 +49,7 @@ You can brainstorm projects, draft messages, rewrite text or ask for explanation
 5. Up to three successful replies share a session. It ends after ten minutes or at UTC midnight if sooner. The next message opens another session. A repeated, empty or cut-off answer gets one automatic retry. If generation still fails, the server restores that message credit. The original daily slot stays used and the timer keeps running.
 6. Clear chat erases the visible conversation, marked details and context. An open session keeps its remaining replies. Refresh, lock or switch passes to discard the local token. An interrupted network response can leave the outcome uncertain. Check the counter before trying again.
 
-The five-session allowance resets at 00:00 UTC. Workspace shows the reset time in your local time zone. Unused sessions don't roll over. The count comes from the running server's shared record of spent tags. The browser downloads hashed tags and compares them locally. A separate installation has its own database.
+The five-session allowance resets at 00:00 UTC. Workspace shows the reset time in your local time zone. Unused sessions don't roll over. The count comes from the running server's shared record of spent tags. The browser downloads hashed tags and compares them locally.
 
 ## The encrypted JSON and password
 

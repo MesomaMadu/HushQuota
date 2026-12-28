@@ -32,9 +32,16 @@ For a smaller model, use `npm run demo:small` to install and use Qwen 2.5 0.5B, 
 - To enable these live simulations on a fresh machine, optionally run `npm run sample:testnet` once. This command explicitly buys a separate sample with 1 free Testnet XLM plus network fees using a new faucet-funded account. It uses a public registry entry and stores the disposable sample in the private `.local` directory. It refuses to replace an existing fixture. There is no need to run it to buy a regular user pass in the app.
 - `npm run test:sample` runs the local proof checks. `npm run test:demo` requires a live Testnet fixture and fails if none is present. Passing local proofs never grants a real chat session. A Testnet outage does not silently change a live run to local mode.
 
-### Using the workspace
+### Using a local workspace
 
-The local build listens only on this machine. The hosted service has its own storage. To move an existing pass to [the hosted workspace](https://hushquota.vercel.app/app), export its encrypted JSON from your original browser, then restore it with its password. Keep the original copy until you verify the new one. Use the same browser profile and origin for subsequent visits. Testnet purchases are public. The server sees the prompt, recent context, network metadata and temporary token. It does not receive your pass password or wallet address in normal chat requests.
+<details>
+<summary>For local testers with a saved pass</summary>
+
+The local build listens only on this machine. The hosted service has its own browser storage. To move an existing pass to [the hosted workspace](https://hushquota.vercel.app/app), export its encrypted JSON from your original browser, then restore it with its password. Keep the original copy until you verify the new one.
+
+</details>
+
+Use the same browser profile and origin for subsequent visits. Testnet purchases are public. The server sees the prompt, recent context, network metadata and temporary token. It does not receive your pass password or wallet address in normal chat requests.
 
 For a separate test pass, open the [test workspace with a cache refresh](http://127.0.0.1:4173/app?fresh=1). This asks the browser to clear cached resources for this origin. The test workspace uses a separate encrypted pass in browser storage. Subsequent visits reuse that test pass. Choose “Return to main workspace” to see the original pass. Both workspaces use the same registry and daily redemption database. Restoring the same backup in both won't reset its daily quota.
 

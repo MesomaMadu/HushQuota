@@ -4,7 +4,7 @@ A school or company can pay for a pass without creating a chat account for the r
 
 ## Try it without making a payment
 
-Open [Developers](http://127.0.0.1:4173/app#developers) and choose Run six checks. Scroll to “What does a sponsor learn?” The extra demonstration opens two valid sessions in a separate database. One opts in. The report stays empty during that UTC day. The test advances its own clock to the next day and reads one reported session. It does not change the clock, usage or reports of the running app.
+Open [Developers](https://hushquota.vercel.app/app#developers) and choose Run six checks. Scroll to “What does a sponsor learn?” The extra demonstration opens two valid sessions in a separate database. One opts in. The report stays empty during that UTC day. The test advances its own clock to the next day and reads one reported session. It does not change the clock, usage or reports of the running app.
 
 Testnet mode uses a sample pass and public registry entries in an isolated test group. Local mode builds a temporary sample registry. Neither test establishes that a real organization adopted the product.
 
@@ -12,7 +12,7 @@ See the [recorded checkout simulation](sponsor-simulation.json). The deployed co
 
 ## Request and fund a pass
 
-Use two browser profiles on the same HushQuota server for a demo. Open [Sponsors](http://127.0.0.1:4173/app#sponsors) in both.
+Use two browser profiles on the same HushQuota server for a demo. Open [Sponsors](https://hushquota.vercel.app/app#sponsors) in both.
 
 1. In the recipient profile, choose Create a request. Enter a unique password of at least 12 characters twice. Download the encrypted pass. Keep the file and password separate.
 2. Send just the HQR1 code to a single trusted sponsor through a channel you already use. It contains the public commitment to your pass secret. A person who knows the code can match the request to its public payment. They can’t use it to unlock the pass.
