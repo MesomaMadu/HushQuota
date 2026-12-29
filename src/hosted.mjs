@@ -20,7 +20,7 @@ export function hosted(route,{model={ready:true},demoCheck}={}){
   const handler=createHandler({gate,model,demoCheck,snapshot:policy.snapshot,
     hosted:{route,hosts:deploymentHosts(process.env)}});
   // Bound bursts per warm instance, without storing IP addresses or cookies.
-  const limit=({chat:36,redeem:30,'demo-check':12,usage:120,snapshot:90})[route]??45;
+  const limit=({chat:36,redeem:30,vault:30,'demo-check':12,usage:120,snapshot:90})[route]??45;
   let start=0,requests=0;
   return (req,res)=>{
     const now=Date.now();

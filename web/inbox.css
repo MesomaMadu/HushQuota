@@ -1,0 +1,41 @@
+#vault{padding-bottom:52px}
+.hv-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:24px}
+.hv-card,.hv-map,.hv-notes{border-radius:22px;padding:clamp(20px,2.5vw,32px);background:white;border:1px solid #dae2d6;min-width:0}
+#vault h2{font-size:clamp(22px,2vw,28px);letter-spacing:-1px}
+#vault p,#vault small{font-size:14px;line-height:1.6;color:#526052;margin:9px 0 18px;overflow-wrap:anywhere}
+#vault small{display:block;font-size:12px;margin:15px 0 0}
+#vault p a,#vault summary{text-decoration:underline;text-underline-offset:3px}
+.hv-switch,.hv-access,.hv-meta,.hv-badge{display:flex;align-items:center;gap:8px}
+.hv-switch,.hv-access{border-radius:14px;background:#f2f5ef}
+.hv-switch{padding:5px;margin-bottom:26px}
+.hv-switch button{flex:1;padding:11px 2px;font-size:14px;color:#556155}
+.hv-switch [aria-pressed=true]{background:white;color:var(--dark);box-shadow:0 1px 6px #1f442619}
+.hv-access,.hv-meta{font-size:13px;justify-content:space-between;flex-wrap:wrap;line-height:1.55}
+.hv-access{padding:14px 16px;background:#effada}
+.hv-meta{color:#586454;margin:12px 0 18px}
+.hv-meta button,.hv-access button,#hv-letters button{color:#355920;text-decoration:underline;text-underline-offset:3px}
+.hv-card label{display:block;font-weight:700;font-size:13px;margin-top:18px}
+.hv-card input,.hv-card textarea,#vault code{display:block;width:100%;font:500 14px/1.55 Manrope,Arial,sans-serif;margin:7px 0 0;color:inherit;border:1px solid #d5ddd1;background:#fefffd;border-radius:11px;padding:12px;resize:vertical}
+.hv-card input[type=file]{overflow:hidden}
+#hv-invite,#hv-code,#hv-group,#vault code{font:12px/1.6 monospace;overflow-wrap:anywhere}
+#vault code{background:#f6f9f2;border:0}
+.hv-card details,#hv-letters>div,#hv-last{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;font-size:14px}
+#hv-letters p{white-space:pre-wrap}
+#vault .plain,#hv-new button,#hv-import button{margin-top:14px}
+#vault #hv-notice:empty{display:none}
+#vault #hv-notice{margin:16px 0 0;color:#315825}
+#vault #hv-notice[data-error=true]{color:#a62c16}
+.hv-side{display:grid;gap:18px;min-width:0}
+.hv-map{background:linear-gradient(140deg,#eafbcf,#f3faeb 68%);border-color:#d3e8bb}
+.hv-badge{font-size:12px;font-weight:750;color:#355723;margin-bottom:21px}
+.hv-map ol{list-style:none;padding:0;counter-reset:steps;margin:22px 0}
+.hv-map li{counter-increment:steps;position:relative;padding:0 0 20px 44px;font-size:14px}
+.hv-map li:last-child{padding-bottom:0}
+.hv-map li:before{content:counter(steps);position:absolute;left:0;top:-3px;border:1px solid #abcf8c;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font:600 13px Space;background:white}
+.hv-map li:not(:last-child):after{content:"";position:absolute;left:14px;top:28px;bottom:5px;border-left:1px dashed #8dac75}
+#vault .hv-map li p,#vault .hv-notes p:last-child{margin-bottom:0}
+#vault .hv-map code{background:#ffffffa3}
+@media(max-width:855px){.hv-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:610px){.bar nav a svg{display:none}.bar nav{justify-content:space-between;gap:0}.bar nav a{padding:9px 4px;font-size:clamp(10px,2.85vw,12px)}}
+@media(max-width:430px){.hv-switch svg{display:none}.hv-switch button{font-size:12px}.hv-card,.hv-map,.hv-notes{padding:16px}.hv-card input,.hv-card textarea{font-size:16px}.bar nav a{padding:9px 2px}}
+@media(max-width:350px){.bar nav a{font-size:9.5px;padding:9px 1px}}

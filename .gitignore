@@ -19,3 +19,4 @@ target/
 *.pw
 hushquota-pass*.json
 hushquota-sponsor*.json
+hushvault-inbox*.json

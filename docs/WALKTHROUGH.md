@@ -13,6 +13,10 @@ Open [HushQuota](https://hushquota.vercel.app). You can check how it works witho
 
 If live checks are unavailable, the [browser test](browser-check.json) and [Testnet receipts](testnet.json) show previous runs.
 
+## Test sealed feedback
+
+Open [Vault](https://hushquota.vercel.app/app#vault). Select Try encryption and compare the draft, encrypted text and decrypted result. Choose Test a changed message to see decryption fail. This sample requires no wallet and spends no quota. For the full sender and recipient flow, see [HushVault](HUSHVAULT.md). The practice server uses fictional group members and a separate temporary database.
+
 ## Try a private draft
 
 1. Without a personal wallet, choose Open demo in [Developers](https://hushquota.vercel.app/app#developers), then Get demo pass. Save your encrypted backup. Creating a pass makes a public Testnet payment using free test XLM. If you already have a pass, unlock it in [Workspace](https://hushquota.vercel.app/app).

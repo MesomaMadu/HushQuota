@@ -7,6 +7,7 @@ import {API_SERVICE, canonical, hasher, SLOTS, tree} from './pass.mjs';
 import {reportBucket,reportId,rosterLeaves} from './sponsorship.mjs';
 import {call, simulate} from './stellar.mjs';
 import {usageKey} from './usage.mjs';
+import {mailbox,validateLetter} from './mailbox.mjs';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 // Share only an in-flight read. A completed read must never hide a new purchase.
@@ -39,7 +40,7 @@ export function deployedPolicy() {
   const raw = readFileSync('docs/verification_key.json');
   if (digest(raw) !== manifest.vk || manifest.network !== 'Testnet') throw Error('Verification key or network mismatch');
   const snapshot = registryReader(() => simulate(manifest.merchant, call(manifest.contract,'snapshot')));
-  return {vk:JSON.parse(raw),snapshot};
+  return {vk:JSON.parse(raw),snapshot,contract:manifest.contract};
 }
 
 // Ordinary sessions need just the public registry proof. Optional reports
@@ -60,7 +61,7 @@ async function verifiedBucket(report,leaves,signals,vk,hash){
   }catch{throw Error('Invalid group policy or proof')}
 }
 
-export function openGate(file, {vk,snapshot,clock=Date.now}=deployedPolicy()) {
+export function openGate(file, {vk,snapshot,contract,clock=Date.now}=deployedPolicy()) {
   const db = new DatabaseSync(file);
   db.exec(`PRAGMA busy_timeout=5000;
     CREATE TABLE IF NOT EXISTS redemptions (
@@ -88,6 +89,22 @@ export function openGate(file, {vk,snapshot,clock=Date.now}=deployedPolicy()) {
   const purge=db.prepare('DELETE FROM redemptions WHERE expires<=?');
   let cleanedDay;
   const consume=db.prepare('UPDATE redemptions SET remaining=remaining-1 WHERE token_hash=? AND expires>? AND remaining>0');
+  let vault;
+  const inbox=()=>vault??=mailbox(db,contract,clock);
+  async function authorize({proof,publicSignals},report){
+    const [root,day,slots,service,tag]=canonical(publicSignals);
+    if(day!==String(Math.floor(clock()/86400000))||slots!==String(SLOTS)||service!==String(API_SERVICE))
+      throw Error('Wrong day or service policy');
+    if(!await accepts(vk,publicSignals,proof))throw Error('Invalid proof');
+    const [leaves,roots]=await snapshot();
+    if(!roots.includes(BigInt(root)))throw Error('Unknown registry root');
+    const bucket=report===undefined?null:
+      await verifiedBucket(report,leaves,publicSignals,vk,await (hashPromise??=hasher()));
+    const now=clock();
+    if(Number(day)!==Math.floor(now/86400000))throw Error('Day changed during verification');
+    if(cleanedDay!==day){purge.run(Number(day)*86400000);cleanedDay=day}
+    return {now,day,tag,bucket,midnight:(Number(day)+1)*86400000};
+  }
   return {
     usage() {
       const day=Math.floor(clock()/86400000);
@@ -100,19 +117,27 @@ export function openGate(file, {vk,snapshot,clock=Date.now}=deployedPolicy()) {
       const today=Math.floor(clock()/86400000);
       return {today,days:totals.all(bucket,today).map(({day,sessions})=>({day,sessions}))};
     },
-    async redeem({proof,publicSignals,report}) {
-      const [root,day,slots,service,tag]=canonical(publicSignals);
-      if (day!==String(Math.floor(clock()/86400000)) || slots!==String(SLOTS) || service!==String(API_SERVICE))
-        throw Error('Wrong day or service policy');
-      if (!await accepts(vk,publicSignals,proof)) throw Error('Invalid proof');
-      const [leaves,roots]=await snapshot();
-      if (!roots.includes(BigInt(root))) throw Error('Unknown registry root');
-      const bucket=report===undefined?null:
-        await verifiedBucket(report,leaves,publicSignals,vk,await (hashPromise??=hasher()));
-      const now=clock();
-      if (Number(day)!==Math.floor(now/86400000)) throw Error('Day changed during verification');
-      if(cleanedDay!==day){purge.run(Number(day)*86400000);cleanedDay=day}
-      const expires=Math.min(now+600000,(Number(day)+1)*86400000);
+    readInbox:(policy,key)=>inbox().read(policy,key),
+    receipt:id=>inbox().status(id),
+    async submit(data){
+      const letter=await validateLetter(data,contract);
+      const {mask,until}=data.policy;
+      // Mandatory second proof for this inbox. Never opt into sponsor reports,
+      // create a usable chat token, or allocate a separate service allowance.
+      const {now,tag,midnight}=await authorize(data,{mask,until,id:letter.id,proof:data.membership});
+      const storage=inbox();
+      db.exec('BEGIN IMMEDIATE');
+      try{
+        const charge=db.prepare('INSERT INTO redemptions VALUES (?,?,?,0) ON CONFLICT(tag) DO NOTHING');
+        if(!charge.run(tag,digest(randomBytes(32)),midnight).changes)throw Error('Already redeemed');
+        const confirmation=storage.save(letter,now);
+        db.exec('COMMIT');
+        return confirmation;
+      }catch(error){db.exec('ROLLBACK');throw error}
+    },
+    async redeem(data) {
+      const {now,day,tag,bucket,midnight}=await authorize(data,data.report);
+      const expires=Math.min(now+600000,midnight);
       const token=randomBytes(32).toString('base64url');
       db.exec('BEGIN IMMEDIATE');
       try{

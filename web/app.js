@@ -11,6 +11,7 @@ import {hasher,utcDay,witness,SLOTS,API_SERVICE,findExpiry} from '../src/pass.mj
 import {redeem,ask} from './client.js';
 import {requestCode,rosterLeaves} from '../src/sponsorship.mjs';
 import {setupSponsors,codeField} from './sponsors.js';
+import {setupVault} from './inbox.js';
 const $=id=>document.getElementById(id);
 const contract=__CONTRACT__;
 const onDevice=['localhost','127.0.0.1'].includes(location.hostname);
@@ -91,7 +92,7 @@ function label(id,text){
   labels[id].nodeValue=text;
 }
 function route(){
-  const page=['developers','privacy','guide','sponsors'].includes(location.hash.slice(1))?location.hash.slice(1):'workspace';
+  const page=['developers','privacy','guide','sponsors','vault'].includes(location.hash.slice(1))?location.hash.slice(1):'workspace';
   const changed=$(page).hidden;
   for(const section of document.querySelectorAll('main>section'))section.hidden=section.id!==page;
   if(changed){
@@ -101,6 +102,7 @@ function route(){
   }
   for(const link of document.querySelectorAll('nav a'))link.classList.toggle('active',link.hash==='#'+page);
   if(page==='developers')checkModel();
+  vault.route(page==='vault');
   if(page==='sponsors'){sponsors.renderRecords();sponsors.renderAccess()}
   if(location.hash==='#wallet'&&!modal.open&&!busy)walletDialog();
 }
@@ -129,6 +131,7 @@ function update(){
   $('sponsored-pass').setAttribute('aria-pressed',String(isSponsored()));
   $('sponsored-options').hidden=!isSponsored();
   sponsors.renderAccess();
+  vault.render();
   $('varial-pass').setAttribute('aria-pressed',String(isVarial()));
   $('wallet-label').textContent=varialAccount()?'Connected':'Connect Varial';
   $('price-label').textContent=active?'VALID THROUGH':saved?'ACCESS':isSponsored()?'PAID BY':'PASS PRICE';
@@ -637,6 +640,16 @@ const sponsors=setupSponsors({
     location.hash='workspace';
     if(box())manage();else recover(true);
   }
+});
+const vault=setupVault({
+  contract,storageKey,saveFile,snapshot,getHash,syncUsage,update,withPassLock,
+  activePass:()=>isSponsored()?current:null,
+  unlockSeat:()=>{
+    if(!switchPass(sponsoredKey))return;
+    if(box())recover(false);else recover(true);
+  },
+  working:()=>busy||locked,
+  setBusy
 });
 setupEvidence();icons();artwork();route();update();
 if(!isDemo()&&localStorage.getItem(demoKey)){

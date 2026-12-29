@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer"><title>HushQuota · Private AI</title>
 <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/sponsors.css"><link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/inbox.css">
 <script defer src="/snark.js"></script><script type="module" src="/app.js"></script>
 </head>
 <body>
@@ -11,6 +12,7 @@
 <a href="/" class="brand"><img src="/mark.svg" width="34" height="34" alt="">HushQuota</a>
 <nav aria-label="Navigation">
 <a href="#workspace"><i data-lucide="panels-top-left"></i>Workspace</a>
+<a href="#vault"><i data-lucide="lock-keyhole"></i>Vault</a>
 <a href="#sponsors"><i data-lucide="ticket"></i>Sponsors</a>
 <a href="#privacy"><i data-lucide="shield-check"></i>Privacy</a>
 <a href="#developers"><i data-lucide="code-xml"></i>Developers</a>
@@ -81,10 +83,12 @@
 <h3>AI hosting</h3><p>Qwen 2.5 runs on the machine hosting this app. The server receives the outgoing prompt and recent context in memory. Privacy Guard previews likely email addresses, phone numbers, Stellar addresses and some keys and HushQuota codes. It can miss sensitive details. Use Hide details for names, clients and places. This replaces exact phrases in outgoing text and recent context. Placeholders that survive in a reply are restored in your browser. A name sent before you marked it can’t be taken back.</p>
 <h3>What can still identify me?</h3><p>Network operators may observe your IP address and timing. A small registry, a distinctive prompt or an unusual root can narrow the possible buyers. A demo pass gives no guarantee of anonymity.</p>
 <h3>Sponsored access</h3><p>Share only your HQR1 request code with a trusted sponsor. It contains the public pass commitment, so the person who receives it can connect your request to a purchase. Never share the backup or password. Group reporting is optional and turns off when you lock, switch or reload. When on, a second proof and the shared group details accompany each new session. The service can associate that session with the group. Sponsor reports only show combined session starts for completed UTC days. Small groups can still reveal patterns. Sponsor records include private report keys stored in this browser. Use a separate profile on a shared computer.</p>
+<h3>HushVault</h3><p>Each sealed text costs one of the same five daily slots. The API checks the inbox group and a valid pass. It sees the group, inbox and delivery metadata. Messages are encrypted in your browser and never sent to AI. A proof covers the slot, so the service still has to associate that proof with a message. It can’t establish authorship. A small group, timing, IP address or what you write can identify you. Use made-up examples only.</p>
 <h3>Wallet connection</h3><p>Use Varial to buy your own pass. The wallet address stays in page memory and is used for Testnet requests. Disconnect in the wallet menu when finished. Reloading forgets the address here, but Varial may remember site permission.</p>
 <h3>On this device</h3><p>The encrypted pass stays in this browser. Anyone with your backup and password can spend the same slots. Restoring doesn't revoke other copies. Clearing browser data without a backup loses access.</p>
 <button class="plain" id="forget" hidden>Remove pass from this browser</button></div></section>
 <!-- sponsors -->
+<!-- inbox -->
 <!-- developers -->
 <!-- guide -->
 </main>

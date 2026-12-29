@@ -112,13 +112,19 @@
       <p><a href="#sponsors">Try sponsored access</a></p>
     </details>
     <details>
+      <summary>How sealed feedback shares the same daily slots</summary>
+      <p>In <a href="#vault">Vault</a>, try encrypting a sample and changing it before decryption. That walkthrough runs in your browser. A real delivery also requires a pass proof and a matching proof for the group approved by the recipient.</p>
+      <p>The API stores encrypted text and spends a slot together. Copies of the pass share the same quota. The proof covers access, so the service still has to associate it with the message. The recipient can’t independently verify authorship.</p>
+      <p>For a two-profile test with a temporary database, run <code>npm run test:vault</code> after building. To practice both roles locally, run <code>npm run demo:vault</code>.</p>
+    </details>
+    <details>
       <summary>What the proof establishes</summary>
       <p>A Groth16 proof shows that the sender knows the secret for an unexpired pass in the paid registry. It covers one of five slots. The verifier checks the registry, day and service before granting access.</p>
       <dl class="signal-list">
         <dt>Registry root</dt><dd>A recent snapshot of paid passes.</dd>
         <dt>UTC day</dt><dd>The calendar day on which the slot is valid.</dd>
-        <dt>Daily limit</dt><dd>Five sessions per pass.</dd>
-        <dt>Service ID</dt><dd>1 for the AI service, 2 for public demo redemption.</dd>
+        <dt>Daily limit</dt><dd>Five shared slots per pass.</dd>
+        <dt>Service ID</dt><dd>1 for chat and Vault, 2 for public demo redemption.</dd>
         <dt>One-use tag</dt><dd>The nullifier. Reusing the same pass, day, slot and service gives the same tag, so a copied backup cannot create extra sessions.</dd>
       </dl>
       <p>The verification key was set when the contract was deployed. The API also checks its local key against the deployment fingerprint. Private inputs include the secret, expiry, slot and tree path.</p>

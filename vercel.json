@@ -5,6 +5,10 @@
   "buildCommand": "npm run build:hosted",
   "outputDirectory": "build/hosted-site",
   "functions": {
+    "api/vault.js": {
+      "maxDuration": 55,
+      "includeFiles": "{docs/testnet.json,docs/verification_key.json}"
+    },
     "api/redeem.js": {
       "maxDuration": 55,
       "includeFiles": "{docs/testnet.json,docs/verification_key.json}"

@@ -1,9 +1,10 @@
 import {readFileSync} from 'node:fs';
 import {usableReply} from './replies.mjs';
 import {validKey} from './sponsorship.mjs';
+import {exact,validPolicy} from './inbox.mjs';
 
 const files=new Map(Object.entries({
-  'sponsors.css':'text/css','guide.css':'text/css','test-report':'application/json','sponsor-simulation':'application/json',
+  'inbox.css':'text/css','sponsors.css':'text/css','guide.css':'text/css','test-report':'application/json','sponsor-simulation':'application/json',
   'contract.rs':'text/plain; charset=utf-8','pass_check.circom':'text/plain; charset=utf-8',
   'verification-key.json':'application/json',
   'landing.html':'text/html; charset=utf-8','landing.css':'text/css','landing.js':'text/javascript',
@@ -92,6 +93,30 @@ export function createHandler({gate,snapshot,model,demoCheck,hosted}){
         guard(Object.keys(data).length===2&&validKey(data.mask)&&Number.isSafeInteger(data.until)
           &&data.until>0&&data.until<=0xffffffff,400,'Invalid group.');
         return json(200,await gate.completedDays(key,data));
+      }
+      if(file==='api/vault'){
+        if(data.action==='read'){
+          const key=/^Bearer ([0-9a-f]{64})$/.exec(req.headers.authorization||'')?.[1];
+          guard(key,401,'An inbox read key is required.');
+          guard(exact(data,['action','policy'])&&validPolicy(data.policy),400,'Invalid inbox.');
+          return json(200,await gate.readInbox(data.policy,key));
+        }
+        if(data.action==='receipt'){
+          guard(exact(data,['action','receipt'])&&validKey(data.receipt),400,'Invalid receipt.');
+          return json(200,await gate.receipt(data.receipt));
+        }
+        guard(data.action==='send'&&allowedProof(data.proof)&&allowedProof(data.membership)&&
+          Array.isArray(data.publicSignals),400,'Both pass and group proofs are required.');
+        guard(verifying<2,429,'Verifier is busy. Try again.');
+        verifying++;
+        try{return json(200,await gate.submit(data))}
+        catch(e){
+          if(e.message==='Already redeemed')return json(409,{error:'Slot already spent. No other slot was tried.'});
+          if(/Invalid proof|canonical|policy|Unknown registry|Day changed/.test(e.message))
+            return json(403,{error:'Pass or group check failed. Check your invitation and expiry.'});
+          if(e.vaultError)throw e;
+          return json(503,{error:'Delivery uncertain. Check your receipt before sending again.'});
+        }finally{verifying--}
       }
       if(file==='api/redeem'){
         guard(model.ready,503,'The AI model is still loading. Please try again shortly.');

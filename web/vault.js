@@ -26,6 +26,7 @@ async function encrypt(value,password,contract,purpose){
 }
 async function decrypt(raw,password,contract,purpose){
   const sponsor=purpose==='sponsor-records';
+  const inbox=purpose==='hushvault-inbox';
   if(typeof raw!=='string'||!raw.length||raw.length>(sponsor?196608:2048))
     throw Error(sponsor?'Invalid sponsor file.':'Invalid pass file.');
   try{
@@ -36,16 +37,18 @@ async function decrypt(raw,password,contract,purpose){
     const key=await derive(password,salt);
     const secret=new TextDecoder().decode(await crypto.subtle.decrypt(
       {name:'AES-GCM',iv,additionalData:context(contract,purpose)},key,bytes(box.ciphertext)));
-    if(!sponsor&&!/^[0-9]{1,75}$/.test(secret))throw Error();
+    if(!purpose&&!/^[0-9]{1,75}$/.test(secret))throw Error();
     return secret;
-  }catch{throw Error(sponsor?'Check the sponsor file and its password.':'Check your password and HushQuota backup file.')}
+  }catch{throw Error(inbox?'Check your inbox backup and password.':sponsor?'Check the sponsor file and its password.':'Check your password and HushQuota backup file.')}
 }
 export const seal=(secret,password,contract)=>encrypt(secret,password,contract);
 export const unlock=(raw,password,contract)=>decrypt(raw,password,contract);
 export const sealRecords=(raw,password,contract)=>encrypt(raw,password,contract,'sponsor-records');
 export const unlockRecords=(raw,password,contract)=>decrypt(raw,password,contract,'sponsor-records');
+export const sealInbox=(raw,password,contract)=>encrypt(raw,password,contract,'hushvault-inbox');
+export const unlockInbox=(raw,password,contract)=>decrypt(raw,password,contract,'hushvault-inbox');
 export function redact(message){
-  return message.replace(/\bHQ[RG]1-[\da-f-]{77,}\b/gi,'[HushQuota code]')
+  return message.replace(/\bHQ[RGV]1-[\da-f-]{77,}\b/gi,'[HushQuota code]')
     .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi,'[email]')
     .replace(/\b[SG][A-Z2-7]{55}\b/g,'[Stellar credential]')
     .replace(/\b(?:sk-|ghp_|github_pat_)[a-zA-Z0-9_-]{12,}/g,'[key]')

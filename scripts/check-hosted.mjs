@@ -1,5 +1,5 @@
 // Check the public site without a wallet, live chat token or new registry entry.
-// The only POST runs the same isolated sample as the Developers page.
+// The POSTs run an isolated sample and a read-only Vault receipt lookup.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -20,8 +20,17 @@ async function read(path){
   }
   return Buffer.from(await r.arrayBuffer());
 }
-assert.match((await read('/')).toString(),/class="hero"/);
-assert.match((await read('/app')).toString(),/id="run-checks"/);
+const home=(await read('/')).toString(),workspace=(await read('/app')).toString();
+assert.match(home,/class="hero"/);
+assert.match(home,/id="vault-next"/);
+assert.match(workspace,/id="run-checks"/);
+assert.match(workspace,/id="hv-example"/);
+const vault=await fetch(base+'/api/vault',{method:'POST',redirect:'error',credentials:'omit',
+  headers:{origin:base,'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),
+  body:JSON.stringify({action:'receipt',receipt:'0'.repeat(64)})});
+assert.equal(vault.status,200);
+assert.deepEqual(await vault.json(),{delivered:false});
+console.log('Vault and receipt lookup available.');
 assert.equal(JSON.parse(await read('/receipts')).contract,manifest.contract);
 assert.equal(digest(await read('/verification-key.json')),manifest.vk);
 for(const file of ['pass.wasm','pass.zkey']){

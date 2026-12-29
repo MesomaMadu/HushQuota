@@ -1,0 +1,76 @@
+<section id="vault" hidden>
+  <div class="title"><h1>HushVault</h1><a class="link" href="#privacy"><i data-lucide="shield-check"></i>Privacy limits</a></div>
+  <div class="hv-layout">
+    <article class="hv-card">
+      <div class="hv-switch" role="group" aria-label="Choose a Vault role">
+        <button id="hv-participant" aria-pressed="true"><i data-lucide="pen-line"></i>Send a message</button>
+        <button id="hv-recipient" aria-pressed="false"><i data-lucide="lock-keyhole"></i>My inbox</button>
+      </div>
+      <div id="hv-send">
+        <h2>Seal a message</h2>
+        <p>Only the recipient’s key can open it. Use fictional feedback for this prototype.</p>
+        <div class="hv-access"><span id="hv-balance"></span><button id="hv-unlock">Unlock or restore</button></div>
+        <form id="hv-compose" autocomplete="off">
+          <label>Inbox invitation<textarea id="hv-code" rows="2" spellcheck="false" placeholder="Paste the recipient’s HQV1 code" maxlength="400" required></textarea></label>
+          <label>Recipient fingerprint<input id="hv-check" spellcheck="false" placeholder="Confirm through a separate, trusted channel" maxlength="55" required></label>
+          <label>Sample message<textarea id="hv-text" spellcheck="false" maxlength="1022" rows="4" placeholder="The workshop would be easier to follow with a short break." required></textarea></label>
+          <div class="hv-meta"><span>One slot, shared with chat</span><span id="hv-bytes">0 / 1,022 bytes</span></div>
+          <button class="dark wide" id="hv-submit"><i data-lucide="lock-keyhole"></i>Seal and send</button>
+        </form>
+        <div id="hv-last" hidden><span>Delivery receipt</span><code id="hv-receipt"></code>
+          <button id="hv-status" class="plain">Check delivery</button>
+        </div>
+      </div>
+      <div id="hv-receive" hidden>
+        <div id="hv-setup">
+          <h2>Open a group inbox</h2>
+          <p>Approve a group from <a href="#sponsors">Sponsors</a>. Everyone in that group gets the same invitation. Keep the encrypted inbox backup and its password separate.</p>
+          <form id="hv-new" autocomplete="off">
+            <label>Sponsor group code<textarea rows="3" id="hv-group" placeholder="HQG1 code from a trusted sponsor" maxlength="200" required spellcheck="false"></textarea></label>
+            <label>New inbox password<input id="hv-pw" type="password" minlength="12" maxlength="256" autocomplete="new-password" placeholder="At least 12 characters" required></label>
+            <label>Confirm password<input id="hv-again" type="password" minlength="12" maxlength="256" autocomplete="new-password" required></label>
+            <button class="dark wide" id="hv-create">Create inbox and save backup</button>
+          </form>
+          <details><summary>Restore an existing inbox</summary>
+            <form id="hv-import" autocomplete="off">
+              <label>Encrypted inbox backup<input id="hv-file" type="file" accept=".json,application/json" required></label>
+              <label>Inbox password<input id="hv-password" type="password" maxlength="256" autocomplete="off" required></label>
+              <button class="plain">Restore inbox</button>
+            </form>
+          </details>
+        </div>
+        <div id="hv-mail" hidden>
+          <div class="hv-meta"><h2>Group inbox</h2><button id="hv-lock">Lock inbox</button></div>
+          <p id="hv-until"></p>
+          <label>Share with the group<textarea id="hv-invite" rows="3" readonly spellcheck="false"></textarea></label>
+          <button class="plain" id="hv-copy">Copy invitation</button>
+          <label>Confirm separately on a trusted channel<code id="hv-fingerprint"></code></label>
+          <div class="hv-meta"><button id="hv-save">Save backup again</button><span>Locks on reload</span></div>
+          <button id="hv-refresh" class="dark wide">Check inbox</button>
+          <div id="hv-letters"></div>
+        </div>
+      </div>
+      <p id="hv-notice" role="status" tabindex="-1"></p>
+    </article>
+    <div class="hv-side">
+      <div class="hv-map">
+        <div class="hv-badge"><i data-lucide="shield-check"></i>Privacy walkthrough</div>
+        <h2>Who can read it?</h2>
+        <p>Try a made-up message with temporary keys in this browser. No pass or network request needed.</p>
+        <ol>
+          <li><strong>Your browser</strong><p id="hv-original">The slides need larger text.</p></li>
+          <li><strong>Encrypted content</strong><code id="hv-sealed">Sealed before it leaves your device</code></li>
+          <li><strong>Recipient’s device</strong><p id="hv-opened" aria-live="polite">Waiting for the matching key</p></li>
+        </ol>
+        <button class="dark wide" id="hv-example">Try encryption</button>
+        <button class="plain" id="hv-tamper" hidden>Test a changed message</button>
+        <small>This checks encryption only. A real send also requires two proofs and spends one slot.</small>
+      </div>
+      <div class="hv-notes">
+        <h3>Before you send</h3>
+        <p>HushQuota checks your pass and group. The service sees the inbox, group and timing. It can’t verify who wrote the text. Small groups can give you away.</p>
+        <p>Messages are available for 24 hours. Nothing goes to AI or your sponsor’s usage totals.</p>
+      </div>
+    </div>
+  </div>
+</section>

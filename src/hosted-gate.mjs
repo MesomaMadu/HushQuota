@@ -101,8 +101,8 @@ export function hostedGate(policy,store,previous=null,report=()=>{}){
           if(previous?.day===result.day)result.spent=[...new Set([...result.spent,...previous.spent])].sort();
           return result;
         }
-        if(method==='completedDays'||(method==='consume'&&!result))return result;
-        if(method==='redeem'){
+        if(['completedDays','readInbox','receipt'].includes(method)||(method==='consume'&&!result))return result;
+        if(method==='redeem'||method==='submit'){
           const signals=args[0].publicSignals;
           if(Number(signals[1])!==today())throw Error('Day changed during verification');
           if(previous?.day===today()&&previous.spent.has(createHash('sha256').update(usageKey(signals[4])).digest('hex')))
@@ -130,6 +130,9 @@ export function hostedGate(policy,store,previous=null,report=()=>{}){
     usage:()=>transact('usage'),
     completedDays:(key,group)=>transact('completedDays',key,group),
     redeem:proof=>transact('redeem',proof),
+    submit:letter=>transact('submit',letter),
+    readInbox:(policy,key)=>transact('readInbox',policy,key),
+    receipt:id=>transact('receipt',id),
     consume:token=>transact('consume',token),
     refund:token=>transact('refund',token)
   };

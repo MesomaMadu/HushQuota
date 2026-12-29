@@ -1,6 +1,6 @@
 # HushQuota
 
-Pay 1 Testnet XLM once for five AI sessions per day over 30 UTC calendar days. HushQuota runs Qwen 2.5 on the host and generates proofs of access in your browser. A purchase is public. Chat requests omit the wallet address and purchase ID.
+One payment of 1 Testnet XLM buys five daily slots for 30 UTC calendar days. Start an AI chat or, as an invited member of a sponsored group, send sealed feedback. Your browser proves access without putting a wallet address or purchase ID in either request. The purchase is public.
 
 Open [HushQuota](https://hushquota.vercel.app) or go straight to [Developers](https://hushquota.vercel.app/app#developers). Choose **Run six checks** to see the verification results, compare two sessions with a copied pass and inspect the public receipts. This takes no wallet, payment or chat credit. Read the [short judge walkthrough](docs/WALKTHROUGH.md) for the full demo.
 
@@ -9,6 +9,12 @@ Open [HushQuota](https://hushquota.vercel.app) or go straight to [Developers](ht
 A freelancer writing to a client can pay for a limited amount of AI access without using a wallet as their chat identity. They can replace client details locally before sending a draft. An AI provider can enforce a prepaid daily limit without asking for an email or posting each prompt to a blockchain. The demo illustrates that use case. We have no customer adoption or revenue data.
 
 An organization can also fund someone else's pass. The recipient sends a request code and keeps their secret. Optional group reports count session starts for completed UTC days, with at least three funded passes in a group. Read the [sponsor walkthrough and limits](docs/SPONSORED_ACCESS.md).
+
+## Try HushVault
+
+Open [Vault](https://hushquota.vercel.app/app#vault) and select Try encryption, then Test a changed message. This uses temporary browser keys and no daily slot. For delivery, a recipient approves a group and members verify the inbox fingerprint through another trusted channel. Each delivery spends one shared slot. The server receives encrypted text and two proofs. It checks access but cannot establish authorship. Use fictional examples only.
+
+After installing dependencies, run `npm run demo:vault` to try both roles at [the practice inbox](http://127.0.0.1:4174/?recipient) and [the sender page](http://127.0.0.1:4174/). The practice server uses a synthetic pass, a temporary group and an in-memory database. It doesn't start an AI model or touch the Stellar registry. Read the [Vault walkthrough and limits](docs/HUSHVAULT.md).
 
 ## Run locally
 

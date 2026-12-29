@@ -33,7 +33,7 @@ nav a:hover,footer a:hover,.more:hover{color:#487329}
 h1,h2,h3{text-wrap:balance}
 h1{font-weight:620;font-size:clamp(53px,5.65vw,86px);line-height:1.02;letter-spacing:-.062em}
 .intro p,.lead{font-size:clamp(16px,1.32vw,19px);line-height:1.6;letter-spacing:-.42px;color:#465146}
-.intro p{margin:23px auto 29px}
+.intro p{margin:23px auto 29px;max-width:56ch;text-wrap:balance}
 .stage{width:min(928px,72vw);margin:72px auto 0;position:relative;height:min(368px,29vw);container-type:inline-size}
 .preview{position:absolute;inset:0 0 auto;background:#ffffff6e;padding:1.05cqw;border-radius:3cqw;border:1px solid #ffffffa8;box-shadow:0 0 80px #48784c25,0 25px 86px #76a85a22;backdrop-filter:blur(6px)}
 .mini-bar{background:white;border-radius:2cqw 2cqw 0 0;height:7.4cqw;justify-content:space-between;padding:0 4cqw;border-bottom:1px solid var(--thin)}
@@ -82,6 +82,31 @@ h2{font-size:clamp(36px,4vw,57px);line-height:1.07;letter-spacing:-.063em;font-w
   .entering:focus-within{animation:none}
 }
 
+#vault{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(30px,5vw,80px);text-align:left}
+.vault-label,#vault li{display:flex;align-items:center;gap:9px}
+.vault-label{font-weight:650;font-size:15px;color:#3d662b;letter-spacing:-.35px;margin-bottom:18px}
+.vault-label svg{background:#e6f8d4;padding:7px;width:31px;height:31px;border-radius:10px}
+#vault .lead{margin:18px 0 0}
+#vault ul{list-style:none;padding:0;margin:23px 0 28px;display:grid;gap:12px;font-size:15px;letter-spacing:-.25px}
+#vault li svg{color:#447927;background:#eaf8de;border-radius:50%;padding:3px;stroke-width:2.6}
+#vault small{display:block;line-height:1.55;font-size:13px}
+.vault-story small{color:var(--muted);max-width:48ch;margin-top:16px}
+.vault-stage{background:linear-gradient(135deg,#eaf9dc,#c4f48e);border:1px solid #d3edbd;border-radius:26px;padding:clamp(22px,4vw,57px) 7%;display:grid;justify-items:center;position:relative;overflow:clip;isolation:isolate}
+#proof-art{position:absolute;width:124%;left:-11%;top:50%;transform:translateY(-50%) rotate(-15deg);z-index:-1;opacity:.63;pointer-events:none}
+#proof-art svg{display:block;width:100%;height:auto}
+.vault-stage small{margin:16px auto 0;max-width:35ch;color:var(--muted);text-align:center;text-wrap:balance}
+.vault-letter{width:min(100%,365px);min-width:0;padding:clamp(20px,2.3vw,30px);border-radius:22px;background:white;box-shadow:0 16px 40px #3054271a,0 0 0 8px #ffffff59}
+.vault-letter .spread{gap:8px;letter-spacing:-.4px}
+.vault-letter strong{font-size:16px;font-weight:630}
+#vault-count,#vault-role{font-size:13px;color:var(--muted)}
+#vault-count{white-space:nowrap}
+.vault-track{display:flex;gap:5px;margin:18px auto 26px}
+.vault-track span{height:5px;flex:1;border-radius:5px;background:#eaf0e5;transition:background-color .35s}
+.vault-track span:first-child,.vault-letter[data-state="sealed"] .vault-track span:nth-child(2),.vault-letter[data-state="opened"] .vault-track span{background:#86c846}
+#vault-example{margin:9px 0 20px;min-height:88px;font:560 21px/1.37 Space,Arial,sans-serif;letter-spacing:-.65px}
+.vault-letter[data-state="sealed"] #vault-example{font:13px/1.65 monospace;overflow-wrap:anywhere;letter-spacing:0}
+#vault-next{width:100%;border-radius:13px}
+#vault-next:disabled{cursor:wait}
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;text-align:left}
 article{padding:30px 26px;border-radius:23px;background:linear-gradient(150deg,#f7f9f5,#edf1eb);border:1px solid #edf1ea;overflow:hidden}
 h3,.choices strong{font-size:21px;font-weight:620;letter-spacing:-.9px}
@@ -131,6 +156,19 @@ section.pricing{margin-top:66px;flex-direction:column;padding:40px 6%}.pricing>d
 .intro{padding-top:51px}.intro h1{font-size:9.15vw}.intro p{font-size:15px;max-width:32ch}.stage{height:50vw}.wordmark{gap:6px;font-size:20px}.button{padding:0 15px;font-size:13px}.buttons{gap:9px}
 .mini-bar{height:10cqw}.mini-bar .wordmark{font-size:3.1cqw}.mini-bar img{width:4.5cqw;height:4.5cqw}.mini-bar>div span,.mini-bar small,.mini-title small{font-size:1.6cqw}.mini-bar>div span:last-child{display:none}.mini-title{font-size:3.7cqw}.mini-grid{grid-template-columns:32% 1fr}.sample-ticket strong{font-size:7cqw}.sample-ticket p,.sample-convo p{font-size:1.5cqw}.sample-ticket .spread,.sample-chat .spread{font-size:1.95cqw}.sample-ticket .spread span:last-child{font-size:1.25cqw}.sample-convo b{font-size:3cqw}#orb{width:12cqw}.mini-bar svg,.spread svg{width:2.2cqw;height:2.2cqw}.sample-chat small{font-size:1.45cqw}
 .strip span{font-size:14px}.strip svg{width:16px;height:16px}.bento{grid-template-columns:1fr}article{padding:25px}h2{font-size:34px}.backup{gap:10px}.backup b{font-size:13px}.backup svg:last-child{display:block}
+}
+@media(max-width:820px){
+  #vault{grid-template-columns:1fr;gap:28px}
+  .vault-story{max-width:540px;justify-self:center}
+  .vault-stage{width:min(100%,540px);justify-self:center;padding:34px 7% 26px}
+  #vault .lead{max-width:none}
+}
+@media(max-width:560px){
+  .intro h1{font-size:8.7vw}
+  .mini-bar>div span:nth-last-child(2){display:none}
+  #vault-example{font-size:19px}
+  .vault-letter strong{font-size:14px}
+  #vault ul{font-size:14px}
 }
 @media(max-width:360px){header .small svg{display:none}header{gap:6px}.buttons .button{padding:0 11px}.strip span{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
