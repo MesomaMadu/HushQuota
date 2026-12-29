@@ -6,7 +6,7 @@ Open [HushQuota](https://hushquota.vercel.app). You can check how it works witho
 
 ## Check the proof without spending a session
 
-1. Open [Developers](https://hushquota.vercel.app/app#developers) and choose Run six checks. Expect one valid proof to pass. A changed proof, a proof made with a different key, a repeated slot, a slot outside the daily allowance and an expired pass should all be rejected.
+1. Open [Developers](https://hushquota.vercel.app/app#developers) and choose Run six checks. Expect one valid proof to pass. A changed one-use tag, a proof made with a different key, a repeated slot, a slot outside the daily allowance and an expired pass should all be rejected.
 2. Check the mode above the results. Stellar Testnet means the first three checks called the deployed verifier through read-only simulation. The other three check the replay database and circuit rules in isolation. Under Public receipts, inspect the original purchase and public redemption on Stellar.
 3. Read the comparison below the results. Slot A is accepted, slot B is accepted and a fresh proof for slot A is blocked. Two sessions were spent in the temporary database. The letters show which tags match. They aren't identifiers.
 4. Check the sponsor trial. Two sample sessions open and only one opts in to reporting. Today's total stays hidden. The trial advances a separate clock past midnight, and the sponsor sees one session. This uses sample data and makes no payment.
